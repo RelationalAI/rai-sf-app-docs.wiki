@@ -1,4 +1,4 @@
-# Library Reference
+## Schemas
 
 With the exception of the Service Management functions/procedures, the objects for working with RelationalAI are located
 in the `api` schema of the RelationalAI app and require the `user` application role.
@@ -17,9 +17,10 @@ CALL relationalai.api.create_engine('my_eng', 'my_compute_pool', 'xs');
 
 ## Service Management
 
-### Start the Service
-
 The `admin` application role is required for the following stored procedures under the `app` schema.
+
+### Start the Service
+Creates and starts the RelationalAI service.
 
 ```sql
 CALL relationalai.app.start_service('<control_plane_compute_pool>','<warehouse>');
@@ -180,7 +181,7 @@ Overloads for `exec` use the following default values for omitted arguments:
 |database|[RAI_DATABASE](#use_database) setting|
 |readonly| `true`|
 
-## Exec Results into a Snowflake Table
+## Exececute Rel query and write results into a Snowflake Table
 
 `exec_into` executes Rel code and inserts results into a Snowflake table in the _result_ schema in the app's database. This result table is created if not already present, or replaced otherwise.
 
@@ -272,7 +273,7 @@ CALL drop_result_table('graphA')
 ## Loading Data to RelationalAI
 
 `load_data` exports the contents of a Snowflake table and inserts it into a relation in the specified RelationalAI database.
-This relation should not already have data in it. `load_data` populates a relation in the form of _column, partitionIndex, filePosition, value_;
+This relation should not already have data in it. `load_data` populates a relation in the form of _column, partitionIndex, filePosition, value_; where _partitionIndex_ is an `int` and _filePosition_ is a `FilePos`([docs](https://docs.relational.ai/rel/ref/data-types/other?rai-search#filepos))
 where the combination of _partitionIndex_ and _filePosition_ uniquely identifies a row from the source table.
 
 ```sql
