@@ -46,7 +46,7 @@ CALL relationalai.api.use_engine('rai_engine');
 SELECT relationalai.api.exec('def output = {1; 2; 3}')
 ```
 
-## Syncing SF Tables/Views to RAI - CDC & Data Streams
+## CDC & Data Streams - Syncing SF Tables/Views to RAI
 
 The RelationalAI application uses Snowflake's change tracking functionality to enable replicating a Snowflake
 table and the changes made to it into a relation inside a RAI database. A Data Stream is an application resource that
