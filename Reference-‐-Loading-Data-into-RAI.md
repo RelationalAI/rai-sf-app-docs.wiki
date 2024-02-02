@@ -10,6 +10,8 @@ The `user` application role is required for operations described on this page.
 This relation should not already have data in it. `load_data` populates a relation in the form of _column, partitionIndex, filePosition, value_; where _partitionIndex_ is an `int` and _filePosition_ is a `FilePos`([docs](https://docs.relational.ai/rel/ref/data-types/other?rai-search#filepos))
 where the combination of _partitionIndex_ and _filePosition_ uniquely identifies a row from the source table.
 
+Tables with [semi-structured](https://docs.snowflake.com/en/sql-reference/data-types-semistructured), [structured](https://docs.snowflake.com/en/sql-reference/data-types-structured), or [geospatial](https://docs.snowflake.com/en/sql-reference/data-types-geospatial) column types are currently not supported.
+
 ```sql
 CALL relationalai.api.load_data('database', 'engine', 'relation', system$reference('TABLE', 'source_table') );
 ```
@@ -53,7 +55,9 @@ the application; this needs to be a persistent reference to ensure continued fun
 one of the application's defined object references.
 
 If the table is recreated, or if its columns' name/type are altered, the Data Stream
-must be recreated. 
+must be recreated.
+
+Tables with [semi-structured](https://docs.snowflake.com/en/sql-reference/data-types-semistructured), [structured](https://docs.snowflake.com/en/sql-reference/data-types-structured), or [geospatial](https://docs.snowflake.com/en/sql-reference/data-types-geospatial) column types are currently not supported.
 
 ```sql
 CALL relationalai.api.create_data_stream(
