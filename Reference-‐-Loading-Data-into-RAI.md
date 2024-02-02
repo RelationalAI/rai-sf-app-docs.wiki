@@ -52,32 +52,7 @@ If the table is recreated, or if its columns' name/type are altered, the Data St
 must be recreated. Data is loaded into the relation in the form of _column, rowIdentifier, value_,
 where each _rowIdentifier_ uniquely identifies a row from the source table.
 
-This functionality requires the EXECUTE TASK and EXECUTE MANAGED TASK privileges to be granted to the application.
-
-### Managing Change Data Capture (CDC) on the Application
-
-First, CDC must be enabled on the application. Assign an engine to load data into RAI; a Small engine dedicated to CDC
-is the recommended default, but a larger engine may be necessary depending on the amount of work it needs to do.
-
-```sql
-CALL relationalai.api.setup_cdc('rai_engine');
-```
-
-| Argument | Type | Description |
-|:---|:---|:---|
-| engine | String | Name of the engine to be used |
-
-CDC can be suspended and resumed with the `suspend_cdc` and `resume_cdc` procedures. This stops the processing of batches
-and prevents transactions from being sent to the CDC engine.
-
-```sql
-CALL relationalai.api.suspend_cdc();
-CALL relationalai.api.resume_cdc();
-```
-
-### Managing Data Streams
-
-#### Create Data Stream
+### Create Data Stream
 Once CDC is enabled on the application, Data Streams can be created to replicate a Snowflake table to a relation inside
 your RAI database. A reference with select privileges on the source table allows delegation of the specific privilege to
 the application; this needs to be a persistent reference to ensure continued functionality. The reference is saved into
@@ -100,7 +75,7 @@ CALL relationalai.api.create_data_stream(
 | rai_database | String | Name of the RelationalAI database to be used |
 | relation | String | Name of the target relation |
 
-#### Get Data Stream
+### Get Data Stream
 A Data Stream's details, as well as the status of the data replication, can be inspected using the `get_data_stream`
 procedure. The combination of the source table's name and the target RAI database uniquely identifies a Data Stream.
 
@@ -130,14 +105,14 @@ For both the _QUARANTINED_ and _SUSPENDED_ states, the Data Stream can be resume
 
 The `cdc_status` column describe the status of CDC functionality on the application.
 
-#### List Data Streams
+### List Data Streams
 Data Streams can be listed using the `data_streams` view:
 
 ```sql
 SELECT * from relationalai.api.data_streams;
 ```
 
-#### List Data Stream Batches
+### List Data Stream Batches
 Data Stream Batch details and processing information can be listed using the `data_stream_batches` view. This view can
 help understand the progress of data replication to RAI, as well as diagnose errors in moving data from Snowflake to RAI.
 
@@ -145,7 +120,7 @@ help understand the progress of data replication to RAI, as well as diagnose err
 SELECT * from relationalai.api.data_stream_batches;
 ```
 
-#### Delete Data Stream
+### Delete Data Stream
 Data Streams are deleted using the `delete_data_stream` procedure. The reference will be unregistered from the
 application, and the target relation is not deleted.
 
@@ -158,7 +133,7 @@ CALL relationalai.api.delete_data_stream('wienle.test.nulltbl', 'rai_database');
 | object name | String | The fully qualified name (i.e. _db.schema.name_) of the object |
 | rai_database | String | Name of the RelationalAI database to be used |
 
-#### Suspend/Resume Data Stream
+### Suspend/Resume Data Stream
 Data Streams are suspended and resumed respectively using the `suspend_data_stream` and `resume_data_stream` procedures.
 
 ```sql
