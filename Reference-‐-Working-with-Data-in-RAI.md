@@ -4,19 +4,18 @@ The `user` application role is required for operations described on this page.
 
 ## Execute Rel Queries
 
-`relationalai.api.exec` is the primary interface for running Rel queries. The output relation is returned through the function call to Snowflake.
-
-Use `$$` to contain the query string instead of `'` to avoid character escaping issues.
+`relationalai.api.exec` runs a Rel query, blocking until the Rel transaction ends. The output relation is returned through the function call to Snowflake.
 
 Results are limited to 20 Megabytes; for larger result sets please see [`exec_into`](#exec-results-into-a-snowflake-table).
 
 ```sql
 SELECT relationalai.api.exec(database string, engine string, query string, readonly boolean)
 ```
-
+e.g.
 ```sql
 SELECT relationalai.api.exec('my_db', 'my_eng', $$query$$, true)
 ```
+Tip: Use `$$` to contain the query string instead of `'` to avoid character escaping issues.
 
 |Arguments | Type | Description|
 |:---|:---|:---|
@@ -43,11 +42,11 @@ Overloads for `exec` use the following default values for omitted arguments:
 |database|[RAI_DATABASE](#use_database) setting|
 |readonly| `true`|
 
-## Execute Rel query and write results into a Snowflake Table
+## Execute Rel query and Write Results into a Snowflake Table
 
-`exec_into` executes Rel code and inserts results into a Snowflake table in the _result_ schema in the app's database. This result table is created if not already present, or replaced otherwise.
+`exec_into` runs a Rel query and inserts its results into a Snowflake table in the _result_ schema in the app's database. It blocks until the results have been written to the table, or the Rel transaction fails. This result table is created if not already present, or replaced otherwise.
 
-Use `$$` to contain the query string instead of `'` to avoid character escaping issues.
+Tip: Use `$$` to contain the query string instead of `'` to avoid character escaping issues.
 
 ```sql
 CALL relationalai.api.exec_into(
@@ -132,7 +131,65 @@ Use this procedure to drop a result table.
 CALL drop_result_table('graphA')
 ```
 
+## Execute a Rel Query Without Blocking
+`relationalai.api.exec_async` runs a Rel query, returning immediately once the Rel transaction has been created. 
 
+It returns an object containing the transaction ID `id` and state of the transaction `state`.
+
+```sql
+SELECT relationalai.api.exec_async(database string, engine string, query string, readonly boolean)
+```
+e.g.
+```sql
+SELECT relationalai.api.exec_async('my_db', 'my_eng', $$query$$, true)
+```
+Tip: Use `$$` to contain the query string instead of `'` to avoid character escaping issues.
+
+|Arguments | Type | Description|
+|:---|:---|:---|
+| database | String | Name of the RelationalAI database to be used |
+| engine | String | Name of the engine to be used |
+| query | String | Rel query |
+| readonly | Boolean | Whether to execute the query in read-only mode |
+
+## Working With Rel Transactions
+
+Rel transactions are identified by a transaction ID. These are the same as the Snowflake query ID containing the `exec*` UDF/procedure that initiated the transaction.
+
+### Get a Transaction
+`api.get_transaction` allows you to see information about a transaction that is running/has run.
+
+```sql
+SELECT relationalai.api.get_transaction(id string)
+```
+
+|Arguments | Type | Description|
+|:---|:---|:---|
+| id | String | Transaction ID |
+
+### Get Transaction Results
+`api.get_transaction_results` only works for completed transactions, and returns the results of the transaction. Like `api.exec`, results are limited to 20 Megabytes.
+
+This can be used together with `api.exec_async` to start a long-running Rel query, and poll its status periodically.
+
+```sql
+SELECT relationalai.api.get_transaction_results(id string)
+```
+
+|Arguments | Type | Description|
+|:---|:---|:---|
+| id | String | Transaction ID |
+
+### Get Transaction Problems
+`api.get_transaction_problems` only works for completed transactions, and returns the problems (if any) associated with the transaction.
+
+```sql
+SELECT relationalai.api.get_transaction_problems(id string)
+```
+
+|Arguments | Type | Description|
+|:---|:---|:---|
+| id | String | Transaction ID |
 
 ## Models - Defining Logic in a RAI Database
 
