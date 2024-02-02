@@ -30,6 +30,8 @@ CALL relationalai.api.create_engine('my_eng', 'my_compute_pool', 'xs');
 
 #### Create an Engine with External Access Integrations
 
+To enable communicating with endpoints outside your Snowflake account, e.g. to access external cloud storage, engines can optionally be created with External Access Integrations of defined by you or your account's administrators.
+
 ```sql
 CALL relationalai.api.create_engine('my_eng', 'my_compute_pool', 'xs', array_construct('s3_eai', 'azure_eai'));
 ```
