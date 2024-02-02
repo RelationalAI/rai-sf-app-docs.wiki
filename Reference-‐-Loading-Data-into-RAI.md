@@ -2,7 +2,7 @@
 
 The RelationalAI application supports one time data loads as well as replicating Snowflake tables and views into a RAI database.
 
-## load_data
+## One-time Data Load
 
 `load_data` performs a one time data load, exporting the contents of a Snowflake table and inserting it into a relation in the specified RelationalAI database.
 This relation should not already have data in it. `load_data` populates a relation in the form of _column, partitionIndex, filePosition, value_; where _partitionIndex_ is an `int` and _filePosition_ is a `FilePos`([docs](https://docs.relational.ai/rel/ref/data-types/other?rai-search#filepos))
@@ -40,7 +40,7 @@ Overloads for `load_data` use the following default values for omitted arguments
 |database|[RAI_DATABASE](#use_database) setting|
 |engine|[RAI_ENGINE](#use_engine) setting|
 
-## Data Streams
+## Syncing SF Tables/Views to RAI - Data Streams
 
 The RelationalAI application uses Snowflake's change tracking functionality to enable replicating a Snowflake
 table and the changes made to it into a relation inside a RAI database. A Data Stream is an application resource that
