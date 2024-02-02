@@ -7,7 +7,7 @@ After installation of the application, there are additional steps that **must** 
 1. Start the application's service
 1. Assign the application's roles to the roles in your account as appropriate
 
-## Consent to application privileges
+## Consent to Application Privileges
 
 In Snowsight (the Snowflake web interface), navigate to the "Apps" section and select the RelationalAI app.
 
@@ -22,7 +22,7 @@ The EXECUTE TASK and EXECUTE MANAGED TASK privileges are required to use change 
 replicate Snowflake tables to RAI. The "Privileges to objects" section can be ignored at this stage.
 
 
-## Create Compute pools
+## Create Compute Pools
 
 Compute resources must be created and privileges on them granted to the app.
 
@@ -53,7 +53,7 @@ CREATE COMPUTE POOL IF NOT EXISTS m_engines
     MAX_NODES = 10
     AUTO_RESUME = TRUE
     AUTO_SUSPEND_SECS = 300
-    INSTANCE_FAMILY = CPU_X64_M;
+    INSTANCE_FAMILY = HIGHMEM_X64_S;
 GRANT USAGE, MONITOR ON COMPUTE POOL m_engines TO APPLICATION RelationalAI;
 ```
 
