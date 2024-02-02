@@ -30,4 +30,4 @@ The returned table consists of multiple columns and potentially multiple rows.
 
 ### Referring to SQL Objects
 
-In Snowflake, SQL objects, such as tables or views, are identified by a [fully qualified object name](https://docs.snowflake.com/en/sql-reference/name-resolution) with the form `<database>.<schema>.<object>`. Adding the RAI Native App's database into the [SEARCH_PATH](https://docs.snowflake.com/en/sql-reference/name-resolution#name-resolution-in-queries) parameter of your session settings, which will help prevent having to repeatedly type out database names with using the app in combination with other databases in your account.
+In Snowflake, SQL objects, such as tables or views, are identified by a [fully qualified object name](https://docs.snowflake.com/en/sql-reference/name-resolution) with the form `<database>.<schema>.<object>`. Adding the RAI Native App's database into the [SEARCH_PATH](https://docs.snowflake.com/en/sql-reference/name-resolution#name-resolution-in-queries) parameter of your session settings can help prevent having to repeatedly type out the fully qualified names of application objects.
