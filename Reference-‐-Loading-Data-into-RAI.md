@@ -42,21 +42,16 @@ Overloads for `load_data` use the following default values for omitted arguments
 
 ## Syncing SF Tables/Views to RAI - Data Streams
 
-The RelationalAI application uses Snowflake's change tracking functionality to enable replicating a Snowflake
-table and the changes made to it into a relation inside a RAI database. A Data Stream is an application resource that
-performs the replication of data from a Snowflake table to a RAI relation.
-
-Every minute, the Data Stream collects changes made to the table into a Batch. Separately, the app's
-change data capture (CDC) task checks for Batches to load into RAI once a minute.
-If the table is recreated, or if its columns' name/type are altered, the Data Stream
-must be recreated. Data is loaded into the relation in the form of _column, rowIdentifier, value_,
+### Create Data Stream
+Data is loaded into the relation in the form of _column, rowIdentifier, value_,
 where each _rowIdentifier_ uniquely identifies a row from the source table.
 
-### Create Data Stream
-Once CDC is enabled on the application, Data Streams can be created to replicate a Snowflake table to a relation inside
-your RAI database. A reference with select privileges on the source table allows delegation of the specific privilege to
+A reference with select privileges on the source table allows delegation of the specific privilege to
 the application; this needs to be a persistent reference to ensure continued functionality. The reference is saved into
 one of the application's defined object references.
+
+If the table is recreated, or if its columns' name/type are altered, the Data Stream
+must be recreated. 
 
 ```sql
 CALL relationalai.api.create_data_stream(
