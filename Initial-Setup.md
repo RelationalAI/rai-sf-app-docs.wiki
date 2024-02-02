@@ -11,10 +11,12 @@ After installation of the application, there are a few additional steps to take.
 ## Consent to application privileges
 
 In Snowsight (the Snowflake web interface), navigate to the "Apps" section and select the RelationalAI app.
+
 ![image](https://github.com/RelationalAI/rai-sf-app-docs/assets/192698/efb46117-71b7-49b8-966a-4a9b68e69a4a)
 
 Find the shield-shaped security icon on the right side of the header, where you can review and consent to the "Account
 level privileges".
+
 ![image](https://github.com/RelationalAI/rai-sf-app-docs/assets/192698/cb4aff1b-f70a-43ae-8011-9edaf2d4abe1)
 
 The EXECUTE TASK and EXECUTE MANAGED TASK privileges are required to use change data capture (CDC) to
