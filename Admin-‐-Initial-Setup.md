@@ -1,4 +1,4 @@
-# Initial Setup
+## Overview
 
 After installation of the application, there are a few additional steps to take.
 1. Consent to privileges required to run the application
