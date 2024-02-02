@@ -116,15 +116,20 @@ for more details.
 
 ## Start the RAI service
 
-Call this procedure to start the RAI service.
+Before starting the RAI service, ensure that the compute pool is in the Active/Idle state by running:
 
-Notes
-- The compute pool must be in an Active/Idle state before starting the service, please run `DESCRIBE COMPUTE POOL rai_compute_pool` to check the compute pool state.
-- The objects' names are passed as strings, and not the objects themselves.
+```sql
+DESCRIBE COMPUTE POOL rai_compute_pool;
+```
+
+Once the compute pool is verified to be ready, call this procedure to start the RAI service:
+
 
 ```sql
 CALL RelationalAI.app.start_service('rai_compute_pool','rai_warehouse');
 ```
+
+Note that the objects' identifiers are passed as strings, and directly as an identifier.
 
 
 ## Application Roles
