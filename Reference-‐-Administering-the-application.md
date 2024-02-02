@@ -29,7 +29,7 @@ CALL relationalai.app.suspend_service();
 CALL relationalai.app.resume_service();
 ```
 
-## Managing Change Data Capture (CDC) on the Application
+## Managing Change Data Capture (CDC)
 
 CDC must be enabled on the application before Data Streams can be created. To do so, an engine must be assigned to load data into RAI; a Small engine dedicated to CDC is the recommended default, but a larger engine may be necessary depending on the amount of work it needs to do.
 
