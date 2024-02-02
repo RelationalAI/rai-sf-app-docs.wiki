@@ -1,13 +1,6 @@
-## Schemas
+## Overview
 
-With the exception of the Service Management functions/procedures, the objects for working with RelationalAI are located
-in the `api` schema of the RelationalAI app and require the `user` application role.
-
-Within a SF session using another database, the objects must be referred to by their fully qualified name (`<db_name>.<schema_name>.<object_name>`), e.g.:
-
-```sql
-CALL relationalai.api.create_engine('my_eng', 'my_compute_pool', 'xs');
-```
+The `user` application role is required for operations described on this page.
 
 ## Execute Rel Queries
 
@@ -50,7 +43,7 @@ Overloads for `exec` use the following default values for omitted arguments:
 |database|[RAI_DATABASE](#use_database) setting|
 |readonly| `true`|
 
-## Exececute Rel query and write results into a Snowflake Table
+## Execute Rel query and write results into a Snowflake Table
 
 `exec_into` executes Rel code and inserts results into a Snowflake table in the _result_ schema in the app's database. This result table is created if not already present, or replaced otherwise.
 
@@ -141,7 +134,7 @@ CALL drop_result_table('graphA')
 
 
 
-## Loading Model Code
+## Models - Defining Logic in a RAI Database
 
 Creates/overwrites a model, i.e. logic expressed in Rel, in the RAI database. See the [RAI documentation](https://docs.relational.ai/rel/concepts/models?rai-search#model-introspection) for more details.
 
