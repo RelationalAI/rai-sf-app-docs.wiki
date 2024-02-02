@@ -2,6 +2,8 @@
 
 The RelationalAI application supports one time data loads as well as replicating Snowflake tables and views into a RAI database.
 
+The `user` application role is required for operations described on this page.
+
 ## One-time Data Load
 
 `load_data` performs a one time data load, exporting the contents of a Snowflake table and inserting it into a relation in the specified RelationalAI database.
