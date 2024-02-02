@@ -33,6 +33,8 @@ CALL relationalai.app.resume_service();
 
 CDC must be enabled on the application before Data Streams can be created. To do so, an engine must be assigned to load data into RAI; a Small engine dedicated to CDC is the recommended default, but a larger engine may be necessary depending on the amount of work it needs to do.
 
+Additionally, the EXECUTE TASK and EXECUTE MANAGED TASK privileges are required for CDC to work.
+
 ```sql
 CALL relationalai.api.setup_cdc('rai_engine');
 ```
