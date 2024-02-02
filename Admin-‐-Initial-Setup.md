@@ -1,6 +1,6 @@
 ## Overview
 
-After installation of the application, there are a few additional steps to take.
+After installation of the application, there are additional steps that **must** be followed for the application to work properly!
 1. Consent to privileges required to run the application
 1. Create compute pools and a warehouse and grant privileges on them to the app
 1. To enable support, safe telemetry must be shared with RAI's provider account
