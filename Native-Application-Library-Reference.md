@@ -3,45 +3,10 @@
 With the exception of the Service Management functions/procedures, the objects for working with RelationalAI are located
 in the `api` schema of the RelationalAI app and require the `user` application role.
 
-The reference assumes you are already in the database of the application, i.e.:
-
-```sql
-USE DATABASE relationalai_snowflake_graph_coprocessor;
-```
-
-With a SF session using another database, the objects must be referred to by their fully qualified name (`<db_name>.<schema_name>.<object_name>`), e.g.:
+Within a SF session using another database, the objects must be referred to by their fully qualified name (`<db_name>.<schema_name>.<object_name>`), e.g.:
 
 ```sql
 CALL relationalai.api.create_engine('my_eng', 'my_compute_pool', 'xs');
-```
-
-## Service Management
-
-The `admin` application role is required for the following stored procedures under the `app` schema.
-
-### Start the Service
-Creates and starts the RelationalAI service.
-
-```sql
-CALL relationalai.app.start_service('<control_plane_compute_pool>','<warehouse>');
-```
-
-### Drop the Service
-
-```sql
-CALL relationalai.app.drop_service();
-```
-
-### Suspend the Service
-
-```sql
-CALL relationalai.app.suspend_service();
-```
-
-### Resume the Service
-
-```sql
-CALL relationalai.app.resume_service();
 ```
 
 ## Engine Management
