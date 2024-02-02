@@ -28,3 +28,23 @@ CALL relationalai.app.suspend_service();
 ```sql
 CALL relationalai.app.resume_service();
 ```
+
+## Managing Change Data Capture (CDC) on the Application
+
+CDC must be enabled on the application before Data Streams can be created. To do so, an engine must be assigned to load data into RAI; a Small engine dedicated to CDC is the recommended default, but a larger engine may be necessary depending on the amount of work it needs to do.
+
+```sql
+CALL relationalai.api.setup_cdc('rai_engine');
+```
+
+| Argument | Type | Description |
+|:---|:---|:---|
+| engine | String | Name of the engine to be used |
+
+CDC can be suspended and resumed with the `suspend_cdc` and `resume_cdc` procedures. This stops the processing of batches
+and prevents transactions from being sent to the CDC engine.
+
+```sql
+CALL relationalai.api.suspend_cdc();
+CALL relationalai.api.resume_cdc();
+```
