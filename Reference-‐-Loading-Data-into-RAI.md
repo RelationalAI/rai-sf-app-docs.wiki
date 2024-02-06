@@ -61,8 +61,6 @@ Tables with [semi-structured](https://docs.snowflake.com/en/sql-reference/data-t
 
 ```sql
 CALL relationalai.api.create_data_stream(
-    'TABLE',
-    'sampledb.public.nodes',
     relationalai.api.object_reference('TABLE','sampledb.public.node'),
     'rai_database',
     'relation');
@@ -70,9 +68,7 @@ CALL relationalai.api.create_data_stream(
 
 | Argument | Type | Description |
 |:---|:---|:---|
-| object type | String | Type of object being synced to RAI. Currently only TABLE is supported |
-| object name | String | The fully qualified name (i.e. _db.schema.name_) of the object |
-| object reference | String | A persistent reference to the object with select privileges; the `object_reference` function is provided for convenience |
+| object reference | String | Generates a persistent reference to the object with `SELECT` privileges, and also passes the provided object type and object name to `api.create_data_stream`. The object name must be a fully qualified name (i.e. _db.schema.name_). |
 | rai_database | String | Name of the RelationalAI database to be used |
 | relation | String | Name of the target relation |
 
