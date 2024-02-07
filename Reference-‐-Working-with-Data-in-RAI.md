@@ -137,11 +137,11 @@ CALL drop_result_table('graphA')
 It returns an object containing the transaction ID `id` and state of the transaction `state`.
 
 ```sql
-SELECT relationalai.api.exec_async(database string, engine string, query string, readonly boolean)
+CALL relationalai.api.exec_async(database string, engine string, query string, readonly boolean)
 ```
 e.g.
 ```sql
-SELECT relationalai.api.exec_async('my_db', 'my_eng', $$query$$, true)
+CALL relationalai.api.exec_async('my_db', 'my_eng', $$query$$, true)
 ```
 Tip: Use `$$` to contain the query string instead of `'` to avoid character escaping issues.
 
@@ -160,7 +160,7 @@ Rel transactions are identified by a transaction ID. These are the same as the S
 `api.get_transaction` allows you to see information about a transaction that is running/has run.
 
 ```sql
-SELECT relationalai.api.get_transaction(id string)
+CALL relationalai.api.get_transaction(id string)
 ```
 
 |Arguments | Type | Description|
@@ -173,7 +173,7 @@ SELECT relationalai.api.get_transaction(id string)
 This can be used together with `api.exec_async` to start a long-running Rel query, and poll its status periodically.
 
 ```sql
-SELECT relationalai.api.get_transaction_results(id string)
+SELECT * FROM TABLE(relationalai.api.get_transaction_results(id string))
 ```
 
 |Arguments | Type | Description|
@@ -184,7 +184,7 @@ SELECT relationalai.api.get_transaction_results(id string)
 `api.get_transaction_problems` only works for completed transactions, and returns the problems (if any) associated with the transaction.
 
 ```sql
-SELECT relationalai.api.get_transaction_problems(id string)
+SELECT * FROM TABLE(relationalai.api.get_transaction_problems(id string))
 ```
 
 |Arguments | Type | Description|
