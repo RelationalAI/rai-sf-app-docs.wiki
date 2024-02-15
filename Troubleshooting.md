@@ -1,5 +1,5 @@
 ### Determining the RAI Transaction ID of the `load_data` or `exec_into` procedures
-In the event that a procedure that starts a RAI transaction fails or is long running, the underlying RAI Transaction ID is likely not known. In such situations, the the Snowflake query ID of an invocation of `load_data` or `exec_into`, the following function can be used to determine the underlying RAI Transaction associated with that invocation. This also avoids the guesswork in associating RAI transactions from a list to SF queries.
+In the event that a procedure that starts a RAI transaction fails or is long running, the underlying RAI Transaction ID is likely not known. In such situations, given the Snowflake query ID of a call to `load_data` or `exec_into`, the following function can be used to determine the underlying RAI Transaction associated with that call. This also avoids the guesswork in associating RAI transactions from a list to SF queries.
 
 This query needs to be defined in user space of the Snowflake account since it relies on the `information_schema`, which the application cannot access due to limitations imposed on Snowflake Native Applications and Stored Procedures.
 
@@ -39,5 +39,5 @@ as $$
     order by qh.start_time asc
 $$;
 
-select get_transaction_id_from_proc('<the query ID of your procedure invocation>');
+select get_transaction_id_from_proc('<the query ID of your procedure call>');
 ```
