@@ -39,5 +39,5 @@ as $$
     order by qh.start_time asc
 $$;
 
-select get_transaction_id_from_proc('<your proc's query ID>');
+select get_transaction_id_from_proc('<the query ID of your procedure invocation>');
 ```
