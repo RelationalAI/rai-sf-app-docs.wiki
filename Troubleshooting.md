@@ -4,7 +4,7 @@ In the event that a procedure that starts a RAI transaction fails or is long run
 This query must be executed by a role with MONITOR privileges on the warehouse that ran the procedure's query (by default, the owning role of the warehouse). The [parameters](https://docs.snowflake.com/en/sql-reference/functions/query_history#syntax) of the `query_history` table function may need to be adjusted, e.g. with an approximate time range, to find the desired query and corresponding RAI transaction.
 
 ```SQL
-with query as (select '<the query ID of your procedure call' as id),
+with query as (select '<the query ID of your procedure call>' as id),
 hist as (
     select *
     from table(information_schema.query_history(result_limit => 500))
