@@ -167,6 +167,17 @@ CALL relationalai.api.get_transaction(id string)
 |:---|:---|:---|
 | id | String | Transaction ID |
 
+### Cancel a Transaction
+`api.cancel_transaction` marks a running Rel transaction as cancelling.
+
+```sql
+CALL relationalai.api.cancel_transaction(id string)
+```
+
+|Arguments | Type | Description|
+|:---|:---|:---|
+| id | String | Transaction ID |
+
 ### Get Transaction Results
 `api.get_transaction_results` only works for completed transactions, and returns the results of the transaction. Like `api.exec`, results are limited to 20 Megabytes.
 
