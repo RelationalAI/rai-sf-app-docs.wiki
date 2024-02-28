@@ -6,7 +6,7 @@ Upgrades are automatically initiated when the provider updates the release direc
 * Manual Upgrades:
 After the provider updates the release directive, the update to the consumer app may not be instantaneous. Consumers also have the option to trigger an immediate update using:
 ```sql
-ALTER APPLICATION relationalai UPGRADE;
+alter APPLICATION relationalai UPGRADE;
 ```
 
 ## RAI Native Application Upgrades
