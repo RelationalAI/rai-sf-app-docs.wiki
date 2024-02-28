@@ -1,4 +1,5 @@
-RAI Native Applications installed on consumer accounts are automatically upgraded when RAI releases a new version of the application. Below are the available upgrade options from the Snowflake Native Application platform.
+RAI Native Applications installed on consumer accounts are automatically upgraded when RAI releases a new version of the application. 
+Below are the available upgrade options from the Snowflake Native Application platform.
 
 * Automated Upgrades:
 Upgrades are automatically initiated when the provider updates the release directives. Changes to the installed Snowflake Native App in consumer accounts might not be immediately visible until a refresh is performed by Snowflake.
