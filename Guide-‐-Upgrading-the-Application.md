@@ -20,7 +20,7 @@ To upgrade existing engines, recreate the engine with the same name. Any new eng
 
 ```sql
 call relationalai.api.delete_engine(<engine name>);
-call relationalai.api.create_engine(<engine name>,<engine compute pool>, <engine size>);
+call relationalai.api.create_engine(<engine name>, <engine compute pool>, <engine size>);
 ```
 
 The engine assigned to run CDC transactions (via relationalai.api.setup_cdc
