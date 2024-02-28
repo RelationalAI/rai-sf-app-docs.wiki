@@ -5,9 +5,9 @@ Below are the available upgrade options from the Snowflake Native Application pl
 Upgrades are automatically initiated when the provider updates the release directives. Changes to the installed Snowflake Native App in consumer accounts might not be immediately visible until a refresh is performed by Snowflake.
 * Manual Upgrades:
 After the provider updates the release directive, the update to the consumer app may not be instantaneous. Consumers also have the option to trigger an immediate update using:
-* ```sql
-* alter APPLICATION relationalai UPGRADE;
-* ```
+   ```sql
+   alter APPLICATION relationalai UPGRADE;
+   ```
 
 
 
