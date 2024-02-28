@@ -1,3 +1,5 @@
+# RelationalAI Snowflake App Wiki
+
 * [[Release Notes|Release-Notes]]
 * Introductory Guides
   * [[Initial setup|Guide-‐-Initial-Setup]]
