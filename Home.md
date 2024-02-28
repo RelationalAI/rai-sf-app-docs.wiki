@@ -1,4 +1,6 @@
 * [[Release Notes|Release-Notes]]
-* Guides
+* Introductory Guides
   * [[Initial setup|Guide-‐-Initial-Setup]]
   * [[Using the application|Guide-‐-Using-the-Application]]
+
+See the pages sidebar for additional content.
