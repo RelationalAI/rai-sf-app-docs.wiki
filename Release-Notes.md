@@ -7,6 +7,7 @@ Extend Label Propagation algorithm with more robust handling around some of the 
 
 ### Known issues
 * Deleting a RAI database that is the target of a Data Stream breaks the Data Stream, and prevents new Data Streams from being created on the source table of the original Data Stream
+<br />
 
 ## Feb 23, 2024 9:37am PT - 2024.2.21-655e25a Release Notes (with breaking changes)
 
