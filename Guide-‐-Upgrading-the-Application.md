@@ -5,7 +5,8 @@ Below are the available upgrade options from the Snowflake Native Application pl
 Upgrades are automatically initiated when the provider updates the release directives. Changes to the installed Snowflake Native App in consumer accounts might not be immediately visible until a refresh is performed by Snowflake.
 * Manual Upgrades:
 After the provider updates the release directive, the update to the consumer app may not be instantaneous. Consumers also have the option to trigger an immediate update using:
- > `ALTER APPLICATION relationalai UPGRADE;`
+***
+> `ALTER APPLICATION relationalai UPGRADE;`
 
 ## RAI Native Application Upgrades
 In our current state, when the application is upgraded, all the objects in the application except for existing RAI Engines and REL Libraries are automatically upgraded. There are some additional steps users need to take to complete the upgrade of the RAI Engines and REL Libraries.
