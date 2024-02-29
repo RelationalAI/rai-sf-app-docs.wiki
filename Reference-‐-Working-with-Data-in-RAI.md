@@ -9,11 +9,16 @@ The `user` application role is required for operations described on this page.
 Results are limited to 20 Megabytes; for larger result sets please see [`exec_into`](#exec-results-into-a-snowflake-table).
 
 ```sql
-SELECT relationalai.api.exec(database string, engine string, query string, readonly boolean)
+SELECT relationalai.api.exec(database string, engine string, query string, inputs object, readonly boolean)
 ```
 e.g.
 ```sql
-SELECT relationalai.api.exec('my_db', 'my_eng', $$query$$, true)
+SELECT relationalai.api.exec(
+    'my_db',
+    'my_eng',
+    $$def output = string_param$$,
+    { 'string_param': 'some value' },
+    true)
 ```
 Tip: Use `$$` to contain the query string instead of `'` to avoid character escaping issues.
 
@@ -22,15 +27,24 @@ Tip: Use `$$` to contain the query string instead of `'` to avoid character esca
 | database | String | Name of the RelationalAI database to be used |
 | engine | String | Name of the engine to be used |
 | query | String | Rel query |
+| inputs | Object | An optional map from query parameter names to values. All values will be converted to strings |  
 | readonly | Boolean | Whether to execute the query in read-only mode |
 
 ### `api.exec` Overloads
 
 ```sql
-SELECT relationalai.api.exec(database, engine, query)
-```
+SELECT relationalai.api.exec(database, engine, query, readonly)
 
-```sql
+SELECT relationalai.api.exec(database, engine, query, inputs)
+
+SELECT relationalai.api.exec(database, engine, query)
+
+SELECT relationalai.api.exec(query, inputs, readonly)
+
+SELECT relationalai.api.exec(query, inputs)
+
+SELECT relationalai.api.exec(query, readonly)
+
 SELECT relationalai.api.exec(query)
 ```
 
@@ -40,6 +54,7 @@ Overloads for `exec` use the following default values for omitted arguments:
 |:---|:---|
 |engine|[RAI_ENGINE](#use_engine) setting|
 |database|[RAI_DATABASE](#use_database) setting|
+|inputs| null |
 |readonly| `true`|
 
 ## Execute Rel query and Write Results into a Snowflake Table
@@ -53,6 +68,7 @@ CALL relationalai.api.exec_into(
     database string,
     engine string,
     query string,
+    inputs object,
     readonly,
     export_relation,
     target_table string,
@@ -66,11 +82,12 @@ Example:
 CALL relationalai.api.exec_into(
     'my_db',
     'my_eng',
-    'def my_relation = 1 + 1',
+    'def my_relation = string_param',
+    { 'string_param': 'some value' },
     true,
     'my_relation',
     'my_results',
-    parse_json('[{"name":"columnA","type":"INT"}]')
+    [{'name':'columnA','type':'STRING'}])
     );
 ```
 
@@ -81,6 +98,7 @@ Note that in the Rel query we do not use `output` to designate the results of th
 | database | String | Name of the RelationalAI database to be used |
 | engine | String | Name of the engine to be used |
 | query | String | Rel query |
+| inputs | Object | An optional map from query parameter names to values. All values will be converted to strings |  
 | readonly | Boolean | Whether to execute the query in read-only mode |
 | export_relation | String | Name of the relation to be imported to Snowflake |
 | target_table | String | Name of the results table (fully qualified name will be `<app DB>.results.<target_table>`) |
@@ -107,11 +125,13 @@ SELECT * FROM results.my_results;
 ### `api.exec_into` Overloads
 
 ```sql
-CALL relationalai.api.exec_into('my_db', 'my_eng', 'query', 'export_relation', 'target_table', $columns);
-```
+CALL relationalai.api.exec_into(database, engine, query, readonly, export_relation, target_table, columns);
 
-```sql
-CALL relationalai.api.exec_into('query', 'export_relation', 'target_table', $columns);
+CALL relationalai.api.exec_into(database, engine, query, export_relation, target_table, columns)
+
+CALL relationalai.api.exec_into(query, readonly, export_relation, target_table, columns)
+
+CALL relationalai.api.exec_into(query, export_relation, target_table, columns)
 ```
 
 
@@ -121,7 +141,8 @@ Overloads for `exec_into` use the following default values for omitted arguments
 |:---|:---|
 |engine|[RAI_ENGINE](#rai-context) setting|
 |database|[RAI_DATABASE](#rai-context) setting|
-|readonly| true|
+|inputs|null|
+|readonly| `true`|
 
 ### Dropping Result Tables
 
@@ -137,11 +158,21 @@ CALL drop_result_table('graphA')
 It returns an object containing the transaction ID `id` and state of the transaction `state`.
 
 ```sql
-CALL relationalai.api.exec_async(database string, engine string, query string, readonly boolean)
+CALL relationalai.api.exec_async(
+    database string,
+    engine string,
+    query string,
+    inputs object,
+    readonly boolean)
 ```
 e.g.
 ```sql
-CALL relationalai.api.exec_async('my_db', 'my_eng', $$query$$, true)
+CALL relationalai.api.exec_async(
+    'my_db',
+    'my_eng',
+    $$def output = string_param$$,
+    {'string_param':'string value'},
+    true)
 ```
 Tip: Use `$$` to contain the query string instead of `'` to avoid character escaping issues.
 
@@ -150,7 +181,26 @@ Tip: Use `$$` to contain the query string instead of `'` to avoid character esca
 | database | String | Name of the RelationalAI database to be used |
 | engine | String | Name of the engine to be used |
 | query | String | Rel query |
+| inputs | Object | An optional map from query parameter names to values. All values will be converted to strings |  
 | readonly | Boolean | Whether to execute the query in read-only mode |
+
+### `api.exec_async` Overloads
+
+```sql
+CALL relationalai.api.exec_async(database, engine, query, readonly)
+
+CALL relationalai.api.exec_async(database, engine, query, inputs)
+
+CALL relationalai.api.exec_async(database, engine, query)
+```
+
+Overloads for `exec_async` use the following default values for omitted arguments:
+
+| Argument | Default |
+|:---|:---|
+|inputs|null|
+|readonly| `true`|
+
 
 ## Working With Rel Transactions
 
