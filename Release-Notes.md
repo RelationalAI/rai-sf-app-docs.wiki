@@ -1,4 +1,23 @@
-## Feb 23, 2024 3:30pm PT - 2024.2.22-b21c7c0 Release Notes 
+## Feb 29, 2024 10:50am PT - 2024.2.28-edda648 (with breaking changes)
+
+### New features and enhancements
+* Starting with this release, is is no longer necessary to recreate databases after an upgrade. The stored procedure `relationalai.api.update_libraries` should be called instead to upgrade their databases. See the [[guide|Guide-‐-Upgrading-the-Application]] on RAI application upgrade for more details.
+* Added the ability to pass input parameters to Rel transactions, allowing users to parameterize their queries and/or prevent having to deal with string interpolation and escaping ([[reference|Reference-‐-Working-with-Data-in-RAI#execute-rel-queries]]).
+* Added more SQL UDFs and Procedures for managing Rel models, e.g. listing, retrieving model code, deleting models ([[reference|Reference-‐-Working-with-Data-in-RAI#models---defining-logic-in-a-rai-database]]).
+* Removed restrictions on the model code passed to `relationalai.api.load_model_code`, previously imposed to prevent breaking out of string escaping.
+* Added the `relationalai.api.cancel_transaction` procedure ([[reference|Reference-‐-Working-with-Data-in-RAI#cancel-a-transaction]]) to cancel running RAI transactions.
+* Added the `relationalai.app.get_release` UDF to identify the version of the deployed code in terms of the versioning described in these release notes.
+* Standardized file formats when exporting data from Snowflake (`relationalai.api.load_data`, or for CDC) to ensure consistent representation of data independent of any Snowflake session settings.
+* Improved observability around billing and consumption measurement mechanisms.
+
+### Breaking changes
+* load_data now produces a relation with tuples of arity 3, to make the relation’s shape consistent with that of CDC. Previously load_data produced a relation of arity 4, with two of the values used together to uniquely identify a row; those two values have been combined into one value. Any Rel logic depending on the Rel relations persisted by load_data should be updated to consume this new form.
+
+### Known issues
+* Deleting a RAI database that is the target of a Data Stream breaks the Data Stream, and prevents new Data Streams from being created on the source table of the original Data Stream.
+* The RAI service and its engines can get suspended due to the underlying Snowflake compute pools getting into a suspended state.
+
+## Feb 23, 2024 3:30pm PT - 2024.2.22-b21c7c0
 
 ### New features and enhancements
 * `relationalai.api.list_transaction_outputs` added to enable connecting RAI tooling (e.g. VSCode and PyRel) to RAI hosted on Snowflake
@@ -9,10 +28,10 @@ Extend Label Propagation algorithm with more robust handling around some of the 
 * Deleting a RAI database that is the target of a Data Stream breaks the Data Stream, and prevents new Data Streams from being created on the source table of the original Data Stream
 <br />
 
-## Feb 23, 2024 9:37am PT - 2024.2.21-655e25a Release Notes (with breaking changes)
+## Feb 23, 2024 9:37am PT - 2024.2.21-655e25a (with breaking changes)
 
 ### New features and enhancements
-* Documentation moved out of the Streamlit app to a GitHub Wiki https://github.com/RelationalAI/rai-sf-app-docs/wiki, to increase usability and ease of maintenance
+* Documentation moved out of the Streamlit app to this GitHub Wiki, to increase usability and ease of maintenance
 * `relationalai.api.exec_into` now returns an object, conveying the rows returned, target table, and RAI transaction ID
 * `relationalai.api.load_data` now declares that it RETURNS OBJECT explicitly; it always was returning an object but previously was declared RETURNS VARIANT
 * Enable users to configure and tune graph algorithms parameters, such as maximum number of iterations for Label Propagation and Infomap (please refer to the graph algorithms library documentation for the full list of user facing parameters).
