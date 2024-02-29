@@ -168,7 +168,7 @@ CALL relationalai.api.get_transaction(id string)
 | id | String | Transaction ID |
 
 ### Cancel a Transaction
-`api.cancel_transaction` marks a running Rel transaction as cancelling.
+`api.cancel_transaction` marks a running Rel transaction for cancellation.
 
 ```sql
 CALL relationalai.api.cancel_transaction(id string)
@@ -204,11 +204,17 @@ SELECT * FROM TABLE(relationalai.api.get_transaction_problems(id string))
 
 ## Models - Defining Logic in a RAI Database
 
-Creates/overwrites a model, i.e. logic expressed in Rel, in the RAI database. See the [RAI documentation](https://docs.relational.ai/rel/concepts/models?rai-search#model-introspection) for more details.
+UDFs and procedures for managing Rel models in a RAI Database. See the [RAI documentation](https://docs.relational.ai/rel/concepts/models) for more details about models.
 
-The model code cannot contain five or more consecutive double quotes `"`. It is recommended to use `$$` to contain the
-query string instead of `'` to avoid character escaping issues.
+### Load model code
+Creates/overwrites a model, i.e. logic expressed in Rel, in the RAI database.
 
+It is recommended to use `$$` to contain the query string instead of `'` to avoid character escaping issues.
+
+```sql
+CALL relationalai.api.load_model_code(database string, engine string, name string, code string);
+```
+e.g.
 ```sql
 CALL relationalai.api.load_model_code('my_db', 'my_eng', 'model_name', $$
 code
@@ -222,7 +228,7 @@ $$);
 | name | String | The name of the model |
 | code | String | Rel code defining the model to be installed |
 
-### `api.load_model_code` Overloads
+#### `api.load_model_code` Overloads
 
 ```sql
 CALL relationalai.api.load_model_code('model_name', $$
@@ -236,3 +242,96 @@ Overloads for `load_model_code` use the following default values for omitted arg
 |:---|:---|
 |database|[RAI_DATABASE](#use_database) setting|
 |engine|[RAI_ENGINE](#use_engine) setting|
+
+### Load multiple models
+Creates/overwrites multiple models at once in the RAI database
+
+It is recommended to use `$$` to contain the query string instead of `'` to avoid character escaping issues.
+
+```sql
+CALL relationalai.api.load_model_codes(database string, engine string, models object);
+```
+e.g.
+```sql
+CALL relationalai.api.load_model_codes('my_db', 'my_eng', {
+    'model_1': $$
+        Rel code for model_1
+    $$,
+    'model_2': $$
+        Rel code for model_2
+    $$,
+});
+```
+
+| Argument | Type | Description |
+|:---|:---|:---|
+| database | String | Name of the RelationalAI database to be used |
+| engine | String | Name of the engine to be used |
+| models | Object | An object containing mappings from model names to their respective code |
+
+### Get model code
+Returns the model code for the specified model from the specified RAI database.
+
+```sql
+CALL relationalai.api.get_model(database string, engine string, name string);
+```
+e.g.
+```sql
+CALL relationalai.api.get_model('my_db', 'my_eng', 'model_name');
+```
+
+| Argument | Type | Description |
+|:---|:---|:---|
+| database | String | Name of the RelationalAI database to be used |
+| engine | String | Name of the engine to be used |
+| name | String | The name of the desired model |
+
+### List models by name
+Returns a table containt the names of all Rel models in the specified RAI database.
+
+```sql
+select * from table(relationalai.api.list_model_names(database string, engine string));
+```
+e.g.
+```sql
+select * from table(relationalai.api.list_model_names('my_db', 'my_eng'));
+```
+
+| Argument | Type | Description |
+|:---|:---|:---|
+| database | String | Name of the RelationalAI database to be used |
+| engine | String | Name of the engine to be used |
+
+### Delete a model
+Deletes the specified model by name from the specified RAI database.
+
+```sql
+CALL relationalai.api.delete_model(database string, engine string, name string);
+```
+e.g.
+```sql
+CALL relationalai.api.delete_model('my_db', 'my_eng', 'model_name');
+```
+
+| Argument | Type | Description |
+|:---|:---|:---|
+| database | String | Name of the RelationalAI database to be used |
+| engine | String | Name of the engine to be used |
+| name | String | The name of the model to delete |
+
+### Delete multiple models
+Deletes the specified models by name from the specified RAI database.
+
+```sql
+CALL relationalai.api.delete_models(database string, engine string, names array);
+```
+e.g.
+```sql
+CALL relationalai.api.delete_models('my_db', 'my_eng', ['model_1', 'model_2']);
+```
+
+| Argument | Type | Description |
+|:---|:---|:---|
+| database | String | Name of the RelationalAI database to be used |
+| engine | String | Name of the engine to be used |
+| names | Array | An array of the names of the models to delete |
