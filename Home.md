@@ -5,4 +5,4 @@
   * [[Initial setup|Guide-‐-Initial-Setup]]
   * [[Using the application|Guide-‐-Using-the-Application]]
 
-See the pages sidebar for additional content.
+See the Pages sidebar for additional content.
