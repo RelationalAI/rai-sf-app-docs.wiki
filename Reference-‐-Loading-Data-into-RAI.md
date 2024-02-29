@@ -7,8 +7,8 @@ The `user` application role is required for operations described on this page.
 ## One-time Data Load
 
 `load_data` performs a one time data load, exporting the contents of a Snowflake table and inserting it into a relation in the specified RelationalAI database.
-This relation should not already have data in it. `load_data` populates a relation in the form of _column, partitionIndex, filePosition, value_; where _partitionIndex_ is an `int` and _filePosition_ is a `FilePos`([docs](https://docs.relational.ai/rel/ref/data-types/other?rai-search#filepos))
-where the combination of _partitionIndex_ and _filePosition_ uniquely identifies a row from the source table.
+This relation should not already have data in it. `load_data` populates a relation in the form of _column, filePosition, value_; where _filePosition_ is a `FilePos`([docs](https://docs.relational.ai/rel/ref/data-types/other?rai-search#filepos))
+value that uniquely identifies a row from the source table.
 
 Tables with [semi-structured](https://docs.snowflake.com/en/sql-reference/data-types-semistructured), [structured](https://docs.snowflake.com/en/sql-reference/data-types-structured), or [geospatial](https://docs.snowflake.com/en/sql-reference/data-types-geospatial) column types are currently not supported.
 
