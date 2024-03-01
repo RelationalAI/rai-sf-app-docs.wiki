@@ -1,7 +1,7 @@
 ## Feb 29, 2024 10:50am PT - 2024.2.28-edda648 (with breaking changes)
 
 ### New features and enhancements
-* Starting with this release, is is no longer necessary to recreate databases after an upgrade. The stored procedure `relationalai.api.update_libraries` should be called instead to upgrade their databases. See the [[guide|Guide-‐-Upgrading-the-Application]] on RAI application upgrade for more details.
+* Starting with this release, it is no longer necessary to recreate databases after an upgrade. The stored procedure `relationalai.api.update_libraries` should be called instead to upgrade their databases. See the [[guide|Guide-‐-Upgrading-the-Application]] on RAI application upgrade for more details.
 * Added the ability to pass input parameters to Rel transactions, allowing users to parameterize their queries and/or prevent having to deal with string interpolation and escaping ([[reference|Reference-‐-Working-with-Data-in-RAI#execute-rel-queries]]).
 * Added more SQL UDFs and Procedures for managing Rel models, e.g. listing, retrieving model code, deleting models ([[reference|Reference-‐-Working-with-Data-in-RAI#models---defining-logic-in-a-rai-database]]).
 * Removed restrictions on the model code passed to `relationalai.api.load_model_code`, previously imposed to prevent breaking out of string escaping.
