@@ -4,7 +4,7 @@ The `user` application role is required for operations described on this page.
 
 ## Execute Rel Queries
 
-`relationalai.api.exec` runs a Rel query, blocking until the Rel transaction ends. The output relation is returned through the function call to Snowflake.
+`relationalai.api.exec` runs a Rel query, blocking until the Rel transaction ends. The output relation is returned through the function call to Snowflake, and the Rel transaction ID is the same as the Snowflake query ID invoking this function.
 
 Results are limited to 20 Megabytes; for larger result sets please see [`exec_into`](#exec-results-into-a-snowflake-table).
 
@@ -59,7 +59,7 @@ Overloads for `exec` use the following default values for omitted arguments:
 
 ## Execute Rel query and Write Results into a Snowflake Table
 
-`exec_into` runs a Rel query and inserts its results into a Snowflake table in the _result_ schema in the app's database. It blocks until the results have been written to the table, or the Rel transaction fails. This result table is created if not already present, or replaced otherwise.
+`exec_into` runs a Rel query and inserts its results into a Snowflake table in the _result_ schema in the app's database. It blocks until the results have been written to the table, or the Rel transaction fails. This result table is created if not already present, or replaced otherwise. The Rel transaction ID is returned in the result of the procedure.
 
 Tip: Use `$$` to contain the query string instead of `'` to avoid character escaping issues.
 
@@ -204,7 +204,7 @@ Overloads for `exec_async` use the following default values for omitted argument
 
 ## Working With Rel Transactions
 
-Rel transactions are identified by a transaction ID. These are the same as the Snowflake query ID containing the `exec*` UDF/procedure that initiated the transaction.
+Rel transactions are identified by a transaction ID. These are the same as the Snowflake query ID containing the `exec/exec_async` UDF that initiated the transaction, or is returned from the `exec_into` procedure.
 
 ### Get a Transaction
 `api.get_transaction` allows you to see information about a transaction that is running/has run.
