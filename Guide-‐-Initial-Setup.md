@@ -43,8 +43,7 @@ GRANT USAGE, MONITOR ON COMPUTE POOL rai_compute_pool TO APPLICATION RelationalA
 ```
 
 Additionally, separate compute pools are used for RelationalAI engines. Depending on the engine size(s) you plan to work
-with, create compute pools corresponding to that size. Please refer to the [Engine Management](#create-an-engine)
-section for more details on SKUs.
+with, create compute pools corresponding to that size. Please refer to the [[reference documentation on engine management|Reference-‐-Managing-RAI-Resources#create-an-engine]] for more details on SKUs.
 
 ```sql
 CREATE COMPUTE POOL IF NOT EXISTS m_engines
