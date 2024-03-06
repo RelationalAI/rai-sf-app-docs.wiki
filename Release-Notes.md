@@ -2,9 +2,9 @@
 
 ### New features and enhancements
 * The graph library was extended with new algorithms that can compute:
-  * the betweenness centrality measure, the local clustering coefficient measure, and the average clustering coefficient measure for the nodes of a graph;
-  * a range estimate for the diameter of a graph;
-  * the transitive closure of a graph;
+  * the betweenness centrality measure, the local clustering coefficient measure, and the average clustering coefficient measure for the nodes of a graph.
+  * a range estimate for the diameter of a graph.
+  * the transitive closure of a graph.
 * The query optimizer was improved to avoid generating query plans that make use of cross products in certain cases.
 * Memory management under high memory utilization was made more robust.
 
