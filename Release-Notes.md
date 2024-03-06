@@ -1,3 +1,20 @@
+## March 6, 2024 03:10pm PT - 2024.3.4-6da2a559
+
+### New features and enhancements
+* The graph library was extended with new algorithms that can compute:
+*   the betweenness centrality measure, the local clustering coefficient measure, and the average clustering coefficient measure for the nodes of a graph;
+*   a range estimate for the diameter of a graph;
+*   the transitive closure of a graph;
+* The query optimizer was improved to avoid generating query plans that make use of cross products in certain cases.
+* Memory management under high memory utilization was made more robust.
+
+
+### Breaking changes
+* None.
+
+### Known issues
+* The RAI service and its engines can get suspended due to the underlying Snowflake compute pools getting into a suspended state.
+
 ## Feb 29, 2024 10:50am PT - 2024.2.28-edda648 (with breaking changes)
 
 ### New features and enhancements
