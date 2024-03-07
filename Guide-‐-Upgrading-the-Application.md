@@ -11,9 +11,16 @@ After the provider updates the release directive, the update to the consumer app
 
 
 ## RAI Native Application Upgrades
-In our current state, when the application is upgraded, all the objects in the application except for existing RAI Engines and REL Libraries are automatically upgraded. There are some additional steps users need to take to complete the upgrade of the RAI Engines and REL Libraries.
+When the Snowflake Native Application is upgraded, all the objects in the application except for existing RAI Engines and REL Libraries are automatically upgraded. There are some additional steps users need to take to complete the upgrade of the RAI Engines and REL Libraries.
 
 > You don’t need to recreate compute pools after an upgrade; that’s only necessary if you reinstall the application.
+
+### Suspend CDC
+
+If CDC is enabled on the application, suspend it by running:
+```sql
+call relationalai.api.suspend_cdc();
+```
 
 ### Upgrade RAI Engines
 To upgrade existing engines, recreate the engine with the same name. Any new engines created post-upgrade will use the new engine version.
@@ -33,3 +40,10 @@ call relationalai.api.update_libraries(<db name>, <engine name>);
 ```
 
 > Note you need an updated engine to perform the upgrade, so make sure to upgrade your engine first.
+
+### Resume CDC
+
+Finally, if CDC was suspended at the start of the upgrade process, resume it by running:
+```sql
+call relationalai.api.resume_cdc();
+```
