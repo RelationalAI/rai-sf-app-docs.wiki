@@ -26,6 +26,7 @@
 * Added the `relationalai.app.get_release` UDF to identify the version of the deployed code in terms of the versioning described in these release notes.
 * Standardized file formats when exporting data from Snowflake (`relationalai.api.load_data`, or for CDC) to ensure consistent representation of data independent of any Snowflake session settings.
 * Improved observability around billing and consumption measurement mechanisms.
+* Improved label propagation's freezing/thawing strategy to reduce the likelihood of some modes of probabilistic non-convergence. (This change also impacts convergence behavior overall: convergence should require fewer, but commensurately more expensive, sweeps.)
 
 ### Breaking changes
 * load_data now produces a relation with tuples of arity 3, to make the relation’s shape consistent with that of CDC. Previously load_data produced a relation of arity 4, with two of the values used together to uniquely identify a row; those two values have been combined into one value. Any Rel logic depending on the Rel relations persisted by load_data should be updated to consume this new form.
