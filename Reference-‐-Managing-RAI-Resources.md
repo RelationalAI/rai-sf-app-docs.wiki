@@ -65,7 +65,7 @@ CALL relationalai.api.delete_engine('my_eng');
 ### List all Engines
 
 ```sql
-SELECT * FROM relationalai.api.engines;;
+SELECT * FROM relationalai.api.engines;
 ```
 
 ## Database Management
