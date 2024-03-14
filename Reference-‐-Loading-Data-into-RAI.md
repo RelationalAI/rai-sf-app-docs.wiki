@@ -50,10 +50,6 @@ Overloads for `load_data` use the following default values for omitted arguments
 Data is loaded into the relation in the form of _column, rowIdentifier, value_,
 where each _rowIdentifier_ uniquely identifies a row from the source table.
 
-A reference with select privileges on the source table allows delegation of the specific privilege to
-the application; this needs to be a persistent reference to ensure continued functionality. The reference is saved into
-one of the application's defined object references.
-
 If the table is recreated, or if its columns' name/type are altered, the Data Stream
 must be recreated.
 
@@ -71,6 +67,12 @@ CALL relationalai.api.create_data_stream(
 | object reference | String | Generates a persistent reference to the object with `SELECT` privileges, and also passes the provided object type and object name to `api.create_data_stream`. The object name must be a fully qualified name (i.e. _db.schema.name_). |
 | rai_database | String | Name of the RelationalAI database to be used |
 | relation | String | Name of the target relation |
+
+#### Required Privileges
+A reference with select privileges on the source table allows delegation of the specific privilege to the application; this needs to be a persistent reference to ensure continued functionality. The reference is saved into one of the application's defined object references. The user generating this reference must have SELECT privileges on the table/view, and the table/view must have CHANGE_TRACKING enabled (e.g. by running `ALTER TABLE sampledb.public.node SET CHANGE_TRACKING=TRUE`); to do so you can:
+1. Limit the user's role to having minimal privileges on the object including SELECT, and have a separate role own and enable change tracking on it.
+2. Assign OWNERSHIP privileges to the user's role; the user can enable change tracking themselves.
+
 
 ### Get Data Stream
 A Data Stream's details, as well as the status of the data replication, can be inspected using the `get_data_stream`
