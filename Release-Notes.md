@@ -1,3 +1,17 @@
+## March 13, 2024 07:50am PT - 2024.3.11-58d0777e
+
+### New features and enhancements
+* The storage layer of the engine was changed to be backed by a network attached block storage device that can deliver better performance compared to local disks.
+* The graph library API was extended. More specifically, `label_propagation` can now directly accept a graph to operate on in addition to a configuration relation pointing to such a graph.
+* The get_engine() procedure now returns more columns (version, created_by, created_on, and updated_on) in addition to the existing ones (name, size, status).
+
+### Breaking changes
+* None.
+
+### Known issues
+* Deleting a RAI database that is the target of a Data Stream breaks the Data Stream, and prevents new Data Streams from being created on the source table of the original Data Stream.
+* The RAI service and its engines can get suspended due to the underlying Snowflake compute pools getting into a suspended state.
+
 ## March 6, 2024 03:10pm PT - 2024.3.4-6da2a559
 
 ### New features and enhancements
