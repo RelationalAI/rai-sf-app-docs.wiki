@@ -57,7 +57,7 @@
 ## Feb 23, 2024 3:30pm PT - 2024.2.22-b21c7c0
 
 ### New features and enhancements
-* `relationalai.api.list_transaction_outputs` added to enable connecting RAI tooling (e.g. VSCode and PyRel) to RAI hosted on Snowflake
+* Enabled connecting RAI tooling (e.g. VSCode extension and PyRel) to RAI hosted on Snowflake
 * Improved observability for graph algorithms (Label Propagation, Infomap and Louvain), including progress logging and termination status.
 Extend Label Propagation algorithm with more robust handling around some of the possible graph shape-dependent cases of non convergence.
 
