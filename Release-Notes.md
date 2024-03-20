@@ -1,5 +1,7 @@
 ## March 15, 2024 05:00pm PT - hotfix-2024.3.11_9d549fb7
 
+### Fixes
+* Fix the issue with database upgrades that were failing when using the `UPDATE_LIBRARIES`.
 
 ## March 13, 2024 07:50am PT - 2024.3.11-58d0777e
 
