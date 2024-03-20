@@ -79,7 +79,7 @@ A Data Stream's details, as well as the status of the data replication, can be i
 procedure. The combination of the source table's name and the target RAI database uniquely identifies a Data Stream.
 
 ```sql
-CALL relationalai.api.get_data_stream('wienle.test.nulltbl', 'rai_database');
+CALL relationalai.api.get_data_stream('sampledb.public.node', 'rai_database');
 ```
 
 | Argument | Type | Description |
@@ -124,7 +124,7 @@ Data Streams are deleted using the `delete_data_stream` procedure. The reference
 application, and the target relation is not deleted.
 
 ```sql
-CALL relationalai.api.delete_data_stream('wienle.test.nulltbl', 'rai_database');
+CALL relationalai.api.delete_data_stream('sampledb.public.node', 'rai_database');
 ```
 
 | Argument | Type | Description |
@@ -136,8 +136,8 @@ CALL relationalai.api.delete_data_stream('wienle.test.nulltbl', 'rai_database');
 Data Streams are suspended and resumed respectively using the `suspend_data_stream` and `resume_data_stream` procedures.
 
 ```sql
-CALL relationalai.api.suspend_data_stream('wienle.test.nulltbl', 'rai_database');
-CALL relationalai.api.resume_data_stream('wienle.test.nulltbl', 'rai_database');
+CALL relationalai.api.suspend_data_stream('sampledb.public.node', 'rai_database');
+CALL relationalai.api.resume_data_stream('sampledb.public.node', 'rai_database');
 ```
 
 | Argument | Type | Description |
