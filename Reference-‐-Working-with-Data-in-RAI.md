@@ -116,7 +116,7 @@ Example:
 
 ```sql
 SET columns=parse_json('[{"name":"source","type":"int"},{"name":"destination","type":"int"},{"name":"edge_weight","type":"float"}]');
-SET rel_query=$$def graphA = 8872, 4556, .85$$
+SET rel_query=$$def graphA = 8872, 4556, .85$$;
 CALL relationalai.api.exec_into('my_db','my_engine', $rel_query, true, 'graphA', 'my_results',$columns);
 
 SELECT * FROM results.my_results;
