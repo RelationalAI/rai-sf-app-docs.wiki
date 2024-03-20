@@ -30,7 +30,7 @@ CALL relationalai.api.create_engine('my_eng', 'my_compute_pool', 'xs');
 
 #### Create an Engine with External Access Integrations
 
-To enable communicating with endpoints outside your Snowflake account, e.g. to access external cloud storage, engines can optionally be created with External Access Integrations of defined by you or your account's administrators.
+To enable communicating with endpoints outside your Snowflake account, e.g. to access external cloud storage, engines can optionally be created with External Access Integrations of defined by you or your account's administrators, allowing the engine to egress to specific external addresses defined by rules on host names and ports. See the [Snowflake guide on setting up network egress](https://docs.snowflake.com/en/developer-guide/snowpark-container-services/additional-considerations-services-jobs#label-working-with-services-jobs-egress) for more details.
 
 ```sql
 CALL relationalai.api.create_engine('my_eng', 'my_compute_pool', 'xs', array_construct('s3_eai', 'azure_eai'));
@@ -41,7 +41,7 @@ CALL relationalai.api.create_engine('my_eng', 'my_compute_pool', 'xs', array_con
 | engine_name | String | Name of the engine to be used, must meet SF's [identifier requirements for unquoted object identifiers](https://docs.snowflake.com/en/sql-reference/identifiers-syntax) |
 | compute_pool_name | String | Name of the compute pool to run this engine |
 | engine_size | String | Engine size |
-| external_access_integrations | Array | List of [External Access Integrations](https://docs.snowflake.com/en/developer-guide/external-network-access/creating-using-external-network-access) for the engine|
+| external_access_integrations | Array | List of External Access Integrations for the engine |
 
 > _**Note**
 > Please refer to the Snowflake documentation linked above and ensure the application is granted usage privileges on the EAIs.
