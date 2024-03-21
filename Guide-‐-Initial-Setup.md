@@ -94,8 +94,6 @@ USE ROLE ACCOUNTADMIN;
 CREATE DATABASE IF NOT EXISTS <db_name>;
 CREATE SCHEMA IF NOT EXISTS <db_name>.<schema_name>;
 
-
-CREATE EVENT TABLE [ IF NOT EXISTS ] <db_name>.
 CREATE EVENT TABLE IF NOT EXISTS <db_name>.<schema_name>.<event_table_name>;
 ALTER ACCOUNT SET EVENT_TABLE = <db_name>.<schema_name>.<event_table_name>;
 ```
