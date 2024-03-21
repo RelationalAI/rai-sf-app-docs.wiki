@@ -7,7 +7,7 @@ It is analogous to the [`USE`](https://docs.snowflake.com/en/sql-reference/sql/u
 Here's an example showing how to set `rai_db` as your working RAI database:
 
 ```sql
-CALL RELATIONALAI.API.USE_DATABASE('rai_db');
+CALL relationalai.api.use_database('rai_db');
 ```
 
 > _**Note**  
@@ -17,14 +17,14 @@ The following RAI resources can be set as context:
 
 | RAI Context | Relevant Procedure | Description |
 |:---|:---|:---|
-| RAI Database | `USE_DATABASE` | The RAI database that holds the synchronized Snowflake data and graph objects. |
-| RAI Engine | `USE_ENGINE` | The RAI compute engine that performs the graph workloads and queries. |
+| RAI Database | `use_database` | The RAI database that holds the synchronized Snowflake data and graph objects. |
+| RAI Engine | `use_engine` | The RAI compute engine that performs the graph workloads and queries. |
 
 You can check your RAI context by executing the following queries:
 
 ```sql
-SELECT RELATIONALAI.API.CURRENT_DATABASE();
-SELECT RELATIONALAI.API.CURRENT_ENGINE();
+SELECT relationalai.api.current_database();
+SELECT relationalai.api.current_engine();
 ```
 
 ### Using the RAI Context
@@ -33,17 +33,17 @@ Once the context is set, the selected resources act like default arguments for f
 Here is an example showing how to perform a query through `exec`, specifying all the RAI resources:
 
 ```sql
-SELECT RELATIONALAI.API.EXEC('rai_db', 'rai_engine', 'def output = {1; 2; 3}', true)
+SELECT relationalai.api.exec('rai_db', 'rai_engine', 'def output = {1; 2; 3}', true)
 ```
 
 With the RAI context set, the same query can be executed by providing the query text:
 
 ```sql
 -- Set context once
-CALL RELATIONALAI.API.USE_DATABASE('rai_db');
-CALL RELATIONALAI.API.USE_ENGINE('rai_engine');
+CALL relationalai.api.use_database('rai_db');
+CALL relationalai.api.use_engine('rai_engine');
 -- This and all subsequent queries will use the context database and engine by default
-SELECT RELATIONALAI.API.EXEC('def output = {1; 2; 3}')
+SELECT relationalai.api.exec('def output = {1; 2; 3}')
 ```
 
 ## CDC & Data Streams - Syncing SF Tables/Views to RAI
