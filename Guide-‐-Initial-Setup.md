@@ -91,11 +91,13 @@ If there is already an active Event Table, proceed to the following "Consent to 
 ```sql
 USE ROLE ACCOUNTADMIN;
 
-CREATE DATABASE IF NOT EXISTS <DB_NAME>;
-CREATE SCHEMA IF NOT EXISTS <DB_NAME>.<SCHEMA_NAME>;
+CREATE DATABASE IF NOT EXISTS <db_name>;
+CREATE SCHEMA IF NOT EXISTS <db_name>.<schema_name>;
 
-CREATE EVENT TABLE IF NOT EXISTS <DB_NAME>.<SCHEMA_NAME>.<EVENT_TABLE_NAME>;
-ALTER ACCOUNT SET EVENT_TABLE = <DB_NAME>.<SCHEMA_NAME>.<EVENT_TABLE_NAME>;
+
+CREATE EVENT TABLE [ IF NOT EXISTS ] <db_name>.
+CREATE EVENT TABLE IF NOT EXISTS <db_name>.<schema_name>.<event_table_name>;
+ALTER ACCOUNT SET EVENT_TABLE = <db_name>.<schema_name>.<event_table_name>;
 ```
 
 ### Consent to sharing events emitted by the app with RelationalAI
@@ -125,7 +127,7 @@ Once the compute pool is verified to be ready, call this procedure to start the 
 
 
 ```sql
-CALL RELATIONALAI.APP.START_SERVICE('rai_compute_pool','rai_warehouse');
+CALL relationalai.app.start_service('rai_compute_pool','rai_warehouse');
 ```
 
 Note that the objects' identifiers are passed as strings, and directly as an identifier.
