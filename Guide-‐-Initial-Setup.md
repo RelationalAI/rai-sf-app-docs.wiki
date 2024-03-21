@@ -104,7 +104,7 @@ To consent to and enable safe telemetry sharing with the RAI provider account, r
 
 ```sql
 USE ROLE ACCOUNTADMIN;
-ALTER APPLICATION <APP_NAME> SET SHARE_EVENTS_WITH_PROVIDER = TRUE;
+ALTER APPLICATION <app_name> SET SHARE_EVENTS_WITH_PROVIDER = TRUE;
 ```
 
 NOTE: Additional telemetry data will be stored in a local stage within your account that can be reviewed and shared
