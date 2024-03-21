@@ -19,24 +19,24 @@ When the Snowflake Native Application is upgraded, all the objects in the applic
 
 If CDC is enabled on the application, suspend it by running:
 ```sql
-call relationalai.api.suspend_cdc();
+CALL RELATIONALAI.API.SUSPEND_CDC();
 ```
 
 ### Upgrade RAI Engines
 To upgrade existing engines, recreate the engine with the same name. Any new engines created post-upgrade will use the new engine version.
 
 ```sql
-call relationalai.api.delete_engine(<engine name>);
-call relationalai.api.create_engine(<engine name>, <engine compute pool>, <engine size>);
+CALL RELATIONALAI.API.DELETE_ENGINE(<engine_name>);
+CALL RELATIONALAI.API.CREATE_ENGINE(<engine_name>, <engine_compute_pool>, <engine_size>);
 ```
 
-The engine assigned to run CDC transactions (via relationalai.api.setup_cdc
+The engine assigned to run CDC transactions (via RELATIONALAI.API.SETUP_CDC
 ) is upgraded the same way; ensure the name does not change!
 
 ### Upgrade REL Libraries
 To upgrade REL Libraries, run the following command for every existing database:
 ```sql
-call relationalai.api.update_libraries(<db name>, <engine name>);
+CALL RELATIONALAI.API.UPDATE_LIBRARIES(<db_name>, <engine_name>);
 ```
 
 > Note you need an updated engine to perform the upgrade, so make sure to upgrade your engine first.
@@ -45,5 +45,5 @@ call relationalai.api.update_libraries(<db name>, <engine name>);
 
 Finally, if CDC was suspended at the start of the upgrade process, resume it by running:
 ```sql
-call relationalai.api.resume_cdc();
+CALL RELATIONALAI.API.RESUME_CDC();
 ```
