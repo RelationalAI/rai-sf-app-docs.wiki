@@ -43,7 +43,7 @@ With the RAI context set, the same query can be executed by providing the query 
 CALL relationalai.api.use_database('rai_db');
 CALL relationalai.api.use_engine('rai_engine');
 -- This and all subsequent queries will use the context database and engine by default
-SELECT relationalai.api.exec('def output = {1; 2; 3}')
+SELECT relationalai.api.exec('def output = {1; 2; 3}', true)
 ```
 
 ## CDC & Data Streams - Syncing SF Tables/Views to RAI
