@@ -147,5 +147,5 @@ You can assign `admin` or `user` roles to other roles in your account.
 -- In your account, create a role specific for accessing the app
 CREATE ROLE rai_user;
 -- Link the app's user role to the created role
-GRANT APPLICATION ROLE RelationalAI.user TO ROLE rai_user;
+GRANT APPLICATION ROLE relationalai.user TO ROLE rai_user;
 ```
