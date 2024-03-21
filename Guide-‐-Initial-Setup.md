@@ -125,7 +125,7 @@ Once the compute pool is verified to be ready, call this procedure to start the 
 
 
 ```sql
-CALL RelationalAI.app.start_service('rai_compute_pool','rai_warehouse');
+CALL RELATIONALAI.APP.START_SERVICE('rai_compute_pool','rai_warehouse');
 ```
 
 Note that the objects' identifiers are passed as strings, and directly as an identifier.
