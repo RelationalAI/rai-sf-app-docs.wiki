@@ -58,6 +58,12 @@ GRANT USAGE, MONITOR ON COMPUTE POOL m_engines TO APPLICATION RelationalAI;
 
 The `AUTO_SUSPEND_SECS` parameter can be tuned to find a balance between cost and having nodes ready for engine provisioning.
 
+You can run the command below to list all existing compute pools.
+```sql
+SHOW COMPUTE POOLS ;
+```
+
+See the [Snowflake documentation](https://docs.snowflake.com/en/sql-reference/sql/create-compute-pool) for more details on these commands.
 
 ## Create a Compute Warehouse
 
