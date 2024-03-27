@@ -1,3 +1,25 @@
+## March 27, 2024 03:30pm PT - 2024.3.26-d7e78c5d
+
+### New features and enhancements
+* Improvements were made to make data streams handle changes from the source table/view more quickly.
+* The application’s CDC mechanism now groups changes together to form larger transactions for loading data into RAI when possible, which will help in catch-up scenarios where changes from the source object have accrued but have not yet been loaded into RAI.
+* Added api.transactions view to list RAI transactions. Queries will be included in a future release.
+* Added check to app.suspend_service to prevent accidentally breaking CDC by suspending the central RAI service.
+* The engines view now returns created_by, created_on, and updated_on.
+* The engine & database views include the user that created the entries ("created_by")
+* The database entries are deleted immediately from the api.databases view, i.e. no accumulation of old entries
+* Improved cancellation responsiveness of label propagation, Louvain, and Infomap.
+* Improved logging of label propagation (all early returns paths logged, all parameters logged, additional execution checkpoints logged).
+* Reduced default number of sweeps label propagation performs to 1000.
+* Graph library has been added to the ::graphlib namespace.
+
+### Fixes
+* Data streams created on empty tables or views previously did not function, this was fixed.
+
+### Known issues
+* Deleting a RAI database that is the target of a Data Stream breaks the Data Stream, and prevents new Data Streams from being created on the source table of the original Data Stream.
+* The RAI service and its engines can get suspended due to the underlying Snowflake compute pools getting into a suspended state.
+
 ## March 15, 2024 05:00pm PT - hotfix-2024.3.11_9d549fb7
 
 ### Fixes
