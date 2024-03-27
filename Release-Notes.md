@@ -6,8 +6,8 @@
 * Added api.transactions view to list RAI transactions. Queries will be included in a future release.
 * Added check to app.suspend_service to prevent accidentally breaking CDC by suspending the central RAI service.
 * The engines view now returns created_by, created_on, and updated_on.
-* The engine & database views include the user that created the entries ("created_by")
-* The database entries are deleted immediately from the api.databases view, i.e. no accumulation of old entries
+* The engine & database views include the user that created the entries ("created_by").
+* The database entries are deleted immediately from the api.databases view, i.e. no accumulation of old entries.
 * Improved cancellation responsiveness of label propagation, Louvain, and Infomap.
 * Improved logging of label propagation (all early returns paths logged, all parameters logged, additional execution checkpoints logged).
 * Reduced default number of sweeps label propagation performs to 1000.
