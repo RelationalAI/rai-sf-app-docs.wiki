@@ -1,3 +1,23 @@
+## April 05, 2024 04:30pm PT - 2024.4.3-4f097a0b
+
+### New features and enhancements
+* Implemented engine provision timeout feature. If the create_engine call exceeds 20 minutes, the create_engine API call will fail.
+* Improved label propagation cancellation responsiveness.
+* Restricted deletion of the engine assigned to CDC, unless the new force override is used.
+* Improved overall logging, including improvements to infomap logging. (Infomap’s ergodic node visit rate calculation now heartbeats.)
+
+### Fixes
+* List Transaction will no longer display internal create-db translations.
+* Improved CDC batch management by consolidating all pending batches into a single REL query per database.
+
+### Breaking changes
+* Replaced Infomap’s `max_conde.nsations` parameter with a `max_levels` parameter, providing the same functionality but more intuitively. To transition from the old parameter to the new parameter, simply replace `max_condensations` with `max_levels` and increment the associated number by one.
+* Replaced Infomap’s `condensation_tolerance` parameter with a `level_tolerance` parameter, providing the same functionality more intuitively. To transition from the old parameter to the new parameter, simply replace `condensation_tolerance` with `level_tolerance`.
+
+### Known issues
+* Deleting a RAI database that is the target of a Data Stream breaks the Data Stream, and prevents new Data Streams from being created on the source table of the original Data Stream.
+* The RAI service and its engines can get suspended due to the underlying Snowflake compute pools getting into a suspended state.
+
 ## March 28, 2024 11:50am PT - 2024.3.26-d7e78c5d
 
 ### New features and enhancements
