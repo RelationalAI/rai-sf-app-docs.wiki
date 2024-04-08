@@ -61,6 +61,11 @@ CALL relationalai.api.get_engine('my_eng');
 ```sql
 CALL relationalai.api.delete_engine('my_eng');
 ```
+#### Force deleting an engine that is used as a CDC engine
+Note that the deletion of an engine that is used as a CDC engine is restricted. To change CDC to use a different engine, use the `SETUP_CDC` command. You can force delete a CDC engine by passing in the optional `FORCE_DELETE` argument:
+```sql
+CALL relationalai.api.delete_engine('my_eng', true);
+```
 
 ### List all Engines
 
