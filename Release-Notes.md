@@ -3,7 +3,10 @@
 ### New features and enhancements
 * Implemented engine provision timeout feature. If the create_engine call exceeds 20 minutes, the create_engine API call will fail.
 * Improved label propagation cancellation responsiveness.
-* Restricted deletion of the engine assigned to CDC, unless the new force override is used.
+* Restricted deletion of the engine assigned to CDC, unless the new force override is used:
+  ```sql
+  CALL relationalai.api.delete_engine('my_eng', true);
+  ```
 * Improved overall logging, including improvements to infomap logging. (Infomap’s ergodic node visit rate calculation now heartbeats.)
 
 ### Fixes
