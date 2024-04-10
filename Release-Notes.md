@@ -10,7 +10,7 @@
 * Improved overall logging, including improvements to infomap logging. (Infomap’s ergodic node visit rate calculation now heartbeats.)
 
 ### Fixes
-* List Transaction will no longer display internal create-db translations.
+* Filtered out internal operations in api.transactions view.
 * Improved CDC batch management by consolidating all pending batches into a single REL query per database.
 
 ### Breaking changes
