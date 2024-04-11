@@ -2,7 +2,7 @@
 
 ### New features and enhancements
 * Increased the engine provision timeout from 20 mins to 30 mins. 
-*Improved the engine provision error handling. 
+* Improved the engine provision error handling. 
 
 ### Fixes
 * No new fixes in this release. 
