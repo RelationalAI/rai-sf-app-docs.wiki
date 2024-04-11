@@ -1,3 +1,19 @@
+## April 04, 2024 07:30am PT - 2024.4.5-e22de006
+
+### New features and enhancements
+* Increased the engine provision timeout from 20 mins to 30 mins. 
+*Improved the engine provision error handling. 
+
+### Fixes
+* No new fixes in this release. 
+
+### Breaking changes
+* No breaking changes in this release.
+
+### Known issues
+* Deleting a RAI database that is the target of a Data Stream breaks the Data Stream, and prevents new Data Streams from being created on the source table of the original Data Stream.
+* The RAI service and its engines can get suspended due to the underlying Snowflake compute pools getting into a suspended state.
+
 ## April 05, 2024 04:30pm PT - 2024.4.3-4f097a0b-Breaking Changes
 
 ### New features and enhancements
