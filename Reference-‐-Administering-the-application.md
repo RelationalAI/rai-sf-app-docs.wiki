@@ -43,6 +43,12 @@ CALL relationalai.api.setup_cdc('rai_engine');
 |:---|:---|:---|
 | engine | String | Name of the engine to be used |
 
+This setup can be later changed with the same procedure, and inspected with the `cdc_status` procedure.
+
+```sql
+CALL relationalai.api.cdc_status();
+```
+
 CDC can be suspended and resumed with the `suspend_cdc` and `resume_cdc` procedures. This stops the processing of batches
 and prevents transactions from being sent to the CDC engine.
 
@@ -50,3 +56,4 @@ and prevents transactions from being sent to the CDC engine.
 CALL relationalai.api.suspend_cdc();
 CALL relationalai.api.resume_cdc();
 ```
+
