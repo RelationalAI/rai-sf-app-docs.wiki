@@ -1,3 +1,21 @@
+## April 19, 2024 01:49pm PT - 2024.4.17-6813b77a
+
+### New features and enhancements
+* Improved performance by using a new metadata layer with memory cache. 
+* Implemented automatic engine resume functionality when transactions are requested for a suspended engine.
+* Improved CDC telemetry.
+
+### Fixes
+* Fixed the issue where engines could not be deleted following a breaking change introduced by Snowflake in a recent release.
+* Fixed unexpected errors occurring when transaction requests were made to a pending engine.
+
+### Breaking changes
+* No breaking changes in this release.
+
+### Known issues
+* Deleting a RAI database that is the target of a Data Stream breaks the Data Stream, and prevents new Data Streams from being created on the source table of the original Data Stream.
+* The RAI service and its engines can get suspended due to the underlying Snowflake compute pools getting into a suspended state.
+
 ## April 11, 2024 08:20am PT - 2024.4.5-e22de006
 
 ### New features and enhancements
