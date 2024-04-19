@@ -37,7 +37,7 @@ Finally, if CDC was suspended at the start of the upgrade process, resume it by 
 CALL relationalai.api.resume_cdc();
 ```
 
-### Upgrade to the latest RelationalAI Python package
+### Upgrade the RelationalAI Python package
 
 You should always be using the latest version of the `relationalai` python package, and you should especially take care to upgrade your python library when upgrading the SF native app.
 
