@@ -39,7 +39,7 @@ CALL relationalai.api.resume_cdc();
 
 ### Upgrade the RelationalAI Python package
 
-You should always be using the latest version of the `relationalai` Python package, and you should especially take care to upgrade your Python library when upgrading the SF native app.
+You should always be using the latest version of the `relationalai` Python package, and you should especially take care to upgrade your Python library after upgrading the SF native app.
 
 To update the `relationalai` package, run the following in your Python project's root directory:
 
