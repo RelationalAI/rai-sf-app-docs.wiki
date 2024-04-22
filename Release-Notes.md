@@ -3,17 +3,21 @@
 ### New features and enhancements
 * Improved performance by using a new metadata layer with memory cache. 
 * Implemented automatic engine resume functionality when transactions are requested for a suspended engine.
+* Added a api.cdc_status procedure to describe the state of CDC’s settings on the application.
 * Improved CDC telemetry.
+* Louvain now supports several parameters (`sweep_tolerance`, `level_tolerance`, `max_sweeps`, max_levels`, and `rng_seed`), its logs are richer, and its cancellation behavior is more consistent and responsive.
+* Label propagation’s `:diagnostics` now include termination information and a convergence summary, providing insight into the algorithm’s behavior and facilitating parameter selection and tuning.
 
 ### Fixes
 * Fixed the issue where engines could not be deleted following a breaking change introduced by Snowflake in a recent release.
 * Fixed unexpected errors occurring when transaction requests were made to a pending engine.
+* An issue with Louvain’s and Infomap’s behavior on challenging graphs requiring more than two levels for convergence was caught and fixed; convergence and/or solution quality should be noticeably better on large and/or challenging graphs.
+* `::graphlib`’s graph constructors, `undirected_graph` and `directed_graph`, now accept weighted edge relations containing Int128 weights (which are normalized to Float64s).
 
 ### Breaking changes
 * No breaking changes in this release.
 
 ### Known issues
-* Deleting a RAI database that is the target of a Data Stream breaks the Data Stream, and prevents new Data Streams from being created on the source table of the original Data Stream.
 * The RAI service and its engines can get suspended due to the underlying Snowflake compute pools getting into a suspended state.
 
 ## April 11, 2024 08:20am PT - 2024.4.5-e22de006
