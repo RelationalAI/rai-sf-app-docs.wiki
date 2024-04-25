@@ -1,13 +1,21 @@
+# Welcome to RelationalAI
+
+Once you have installed the application, there are are additional steps that **must** be followed for the application to work properly.
+
+Please follow along with this guide, in order, and complete the setup steps.
+
+<br><br>
+# Required Setup Steps to Use the App
+
 ## Overview
 
-After installation of the application, there are additional steps that **must** be followed for the application to work properly!
 1. Consent to privileges required to run the application
 1. Create compute pools and a warehouse and grant privileges on them to the app
 1. To enable support, safe telemetry must be shared with RAI's provider account
 1. Start the application's service
 1. Assign the application's roles to the roles in your account as appropriate
 
-## After Installation: Manually Consent to Application Privileges
+## 1. After Installation: Manually Consent to Application Privileges
 
 In Snowsight (the Snowflake web interface), navigate to the "Apps" section and select the RelationalAI app.
 
@@ -22,7 +30,7 @@ The EXECUTE TASK and EXECUTE MANAGED TASK privileges are required to use change 
 replicate Snowflake tables to RAI. The "Privileges to objects" section can be ignored at this stage.
 
 
-## Create Compute Pools
+## 2. Create Compute Pools
 
 Compute resources must be created and privileges on them granted to the app.
 
@@ -80,7 +88,7 @@ GRANT USAGE ON WAREHOUSE rai_warehouse TO APPLICATION RelationalAI;
 ```
 
 
-## Share Safe Telemetry with Provider Account
+## 3. Share Safe Telemetry with Provider Account
 
 The following steps will ensure safe telemetry data produced by the RAI native app services is shared
 with the provider account by default. 
@@ -119,7 +127,7 @@ Please refer to the [On-demand telemetry sharing runbook](https://docs.google.co
 for more details.
 
 
-## Start the RAI service
+## 4. Start the RAI service
 
 Before starting the RAI service, ensure that the compute pool is in the Active/Idle state by running:
 
@@ -137,7 +145,7 @@ CALL relationalai.app.start_service('rai_compute_pool','rai_warehouse');
 Note that the objects' identifiers are passed as strings, and directly as an identifier.
 
 
-## Application Roles
+## 5. Application Roles
 
 The application contains two roles, `admin` and `user`.
 
