@@ -15,7 +15,7 @@ Please follow along with this guide, in order, and complete the setup steps.
 1. Start the application's service
 1. Assign the application's roles to the roles in your account as appropriate
 
-## 1. After Installation: Manually Consent to Application Privileges
+## 1. Manually Consent to Application Privileges
 
 In Snowsight (the Snowflake web interface), navigate to the "Apps" section and select the RelationalAI app.
 
