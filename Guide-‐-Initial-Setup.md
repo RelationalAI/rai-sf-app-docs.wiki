@@ -158,5 +158,6 @@ GRANT APPLICATION ROLE relationalai.user TO ROLE rai_user;
 
 ### Setup CDC for creating data streams
 -- In order to create a stream, you must first setup the CDC with the following command
-
+```
 CALL relationalai.api.setup_cdc('rai_engine');
+```
