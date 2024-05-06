@@ -1,3 +1,12 @@
+## May 19, 2024 06:00pm PT - release-2024.05.02 (with Breaking Changes)
+
+### Breaking Changes
+* load_data and CDC will now use RAI’s 128-bit integer type when mapping Snowflake integers to RAI types. Previously Snowflake NUMBER types that didn't actually fit in int64 were mapped to int64 anyways; if int64 behaviour should be preserved, the source Snowflake table should have the relevant columns converted to number(18,0) instead.
+
+### Fixes
+* Fixed an issue that kept warehouses from suspending, thus incurring unexpectedly high cost
+
+
 ## April 19, 2024 01:49pm PT - 2024.4.17-6813b77a
 
 ### New features and enhancements
