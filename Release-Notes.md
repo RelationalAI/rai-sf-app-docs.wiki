@@ -1,3 +1,26 @@
+## May 9, 2024 10:30am PT - 2024.5.7-6f5b7a29 (with Breaking Changes)
+
+### New features and enhancements
+* Engine & RAI database resource names are now case-sensitive consistently. Previously, engine names were case-insensitive and database names were case-sensitive on writes but case-insentive on reads.
+* Engine names are now limited to 50 characters, and a 12-character engine ID has been introduced to engine metadata.
+* Improved reporting of errors originating from Snowflake
+* Louvain, Infomap, and Label Propagation now support isolated nodes.
+* A warning is now raised when the back-end receives an input with a size larger than a predefined threshold. The threshold can be set via the new relconfig parameter :ast_size_warning_threshold. The default threshold value is 1K.
+
+### Fixes
+* Concurrency bug causing ERP crashes has been fixed
+* Misreporting the engine status when a create database transaction fails has been fixed
+* Deletion of an engine during creation was misreported as an internal error
+* An issue where Louvain, Infomap, and label propagation would not function under certain conditions when embedded in recursion has been fixed.
+
+### Breaking changes
+* pagerank and label propagation briefly directly accepted a graph (in addition to accepting a config relation containing a graph); this ability has been removed.
+* As an OOM prevention measure the back-end will now reject very large inputs. The maximum admissible input size can be set via the new relconfig parameter :ast_size_exception_threshold. The back-end will throw an exception if it receives the input larger than this threshold. The default value of the threshold is 10K. 
+
+### Known issues
+* The Snowflake Warehouse supplied to the application must have auto_resume set to true, otherwise the RAI Service will get stuck in retry loops and not be able to perform its functions.
+
+
 ## May 3, 2024 06:00pm PT - release-2024.05.02 (with Breaking Changes)
 
 ### Breaking Changes
