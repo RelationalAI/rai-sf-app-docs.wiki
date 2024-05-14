@@ -169,3 +169,10 @@ GRANT APPLICATION ROLE relationalai.user TO ROLE rai_user;
 ```
 CALL relationalai.api.setup_cdc('rai_engine');
 ```
+
+
+## 6. Keep the App Up-to-Date by Applying Weekly Upgrades
+
+While we are in preview mode, you are required to apply the upgrade every week, after RAI releases an upgraded native app. The account admin(s) should receive an email after each week's deployment to your account. After receiving the notification, please follow these instructions:
+  * [[Upgrading the application (Required every week)|Guide-‐-Upgrading-the-Application]]
+
