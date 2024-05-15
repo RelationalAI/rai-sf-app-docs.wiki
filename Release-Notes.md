@@ -1,3 +1,24 @@
+## May 15, 2024 9:35am PT - 2024.5.13-374ee28b (with Breaking Changes)
+
+### Breaking changes
+* Previously, the default number of maximum iterations for PageRank was 100, now it is 20.
+    * To continue to see the old behavior, you can set the maximum number of iterations manually, as follows: def result { pagerank[{(:graph, G); (:max_iter, 100)}] }
+    * PyRel users should not be affected by this change.
+* Previously, the default number of maximum sweeps for Label Propagation was 1000, now it is 20.
+    * To continue to see the old behavior, you can set the maximum number of iterations manually, as follows: def result { label_propagation[{(:graph, G); (:max_sweeps, 1000)}] }
+    * PyRel users should not be affected by this change.
+* JSON loading will now load names as the ::std::json::Name value type instead of a meta value string.
+    * Example:
+        * load_json[{:data, “””{“a”: 1}”””}]
+        * Previous behavior: (:a, 1)
+        * New behavior: (::std::json::^Name[“a”], 1)
+* Usage of relations in the `rel-compat` model will now emit deprecation warnings. In the next release, we will no longer add the `rel-compat` model to new databases and updating libraries will remove it.
+
+### Fixes
+* A null character in a CSV header would previously cause the transaction to abort. This is now a user-facing diagnostic.
+* The restrictions for namespaces are now better enforced. It is now an error to include a namespace or import declaration inside a module or with/use block.
+* Reducing with in an initial value over an empty body would previously produce different values depending on if the empty body was statically known or dynamically known. These now both consistently return false.
+
 ## May 9, 2024 10:30am PT - 2024.5.7-6f5b7a29 (with Breaking Changes)
 
 ### Breaking changes
