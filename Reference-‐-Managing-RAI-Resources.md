@@ -7,7 +7,7 @@ The `user` application role is required for operations described on this page.
 ### Create an Engine
 
 ```sql
-CALL relationalai.api.create_engine('my_eng', 'my_compute_pool', 'xs');
+CALL relationalai.api.create_engine('my_eng', 'my_compute_pool', 'HighMem|S');
 ```
 
 |Arguments | Type | Description |
@@ -22,18 +22,15 @@ CALL relationalai.api.create_engine('my_eng', 'my_compute_pool', 'xs');
 
 |Size|Instance Family|
 |:---|:---|
-|XS| CPU_X64_S|
-|S|  CPU_X64_M|
-|M|  HIGHMEM_X64_S|
-|L|  _Not available yet_|
-|XL| HIGHMEM_X64_M|
+|HighMem|S|  HIGHMEM_X64_S|
+|HighMem|M| HIGHMEM_X64_M|
 
 #### Create an Engine with External Access Integrations
 
 To enable communicating with endpoints outside your Snowflake account, e.g. to access external cloud storage, engines can optionally be created with External Access Integrations of defined by you or your account's administrators, allowing the engine to egress to specific external addresses defined by rules on host names and ports. See the [Snowflake guide on setting up network egress](https://docs.snowflake.com/en/developer-guide/snowpark-container-services/additional-considerations-services-jobs#label-working-with-services-jobs-egress) for more details.
 
 ```sql
-CALL relationalai.api.create_engine('my_eng', 'my_compute_pool', 'xs', array_construct('s3_eai', 'azure_eai'));
+CALL relationalai.api.create_engine('my_eng', 'my_compute_pool', 'HighMem|S', array_construct('s3_eai', 'azure_eai'));
 ```
 
 |Arguments | Type | Description |
