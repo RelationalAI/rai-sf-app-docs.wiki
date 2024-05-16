@@ -22,8 +22,8 @@ CALL relationalai.api.create_engine('my_eng', 'my_compute_pool', 'HighMem|S');
 
 |Size|Instance Family|
 |:---|:---|
-|HighMem|S|  HIGHMEM_X64_S|
-|HighMem|M| HIGHMEM_X64_M|
+|HighMem\|S|  HIGHMEM_X64_S|
+|HighMem\|M| HIGHMEM_X64_M|
 
 #### Create an Engine with External Access Integrations
 
