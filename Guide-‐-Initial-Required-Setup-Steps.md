@@ -165,10 +165,9 @@ GRANT APPLICATION ROLE relationalai.user TO ROLE rai_user;
 ```
 
 ### Setup CDC for creating data streams
--- In order to create a stream, you must first setup the CDC with the following command
-```
-CALL relationalai.api.setup_cdc('rai_engine');
-```
+In order to read data from Snowflake Tables, you must first set up a "data stream" from the Snowflake tables to the RAI model.
+Please see the CDC section of the guide:
+* [[Reference-‐-Administering-the-application#managing-change-data-capture-cdc]]
 
 
 ## 6. Keep the App Up-to-Date by Applying Weekly Upgrades
