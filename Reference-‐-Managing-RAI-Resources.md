@@ -70,34 +70,34 @@ CALL relationalai.api.delete_engine('my_eng', true);
 SELECT * FROM relationalai.api.engines;
 ```
 
-## Database Management
+## RAI Schema Management
 
-### Create a Database
+### Create a RAI Schema
 
 ```sql
-CALL relationalai.api.create_database('my_db');
+CALL relationalai.api.create_schema('my_schema');
 ```
 
-### Clone a Database
+Creates a new RAI Schema, along with the SQL objects inside and a set of new application roles for assign privileges specifically for the RAI Schema.
+
+### Clone a RAI Schema
 
 ```sql
-CALL relationalai.api.clone_database('my_db_clone', 'my_db');
+CALL relationalai.api.clone_schema('my_schema_clone', 'my_schema');
 ```
 
-### Get a Database
+Only the data is cloned. A new set of application roles is created for the new RAI Schema, and SQL tables that exist in the original schema are not copied over.
+
+### Delete a RAI Schema
 
 ```sql
-CALL relationalai.api.get_database('my_db');
+CALL relationalai.api.delete_schema('my_schema');
 ```
 
-### Delete a Database
+Deletes the RAI Schema and all SQL objects (tables, UDFS procs) and RAI Resources (Data Streams) under it.
+
+### List all RAI Schemas
 
 ```sql
-CALL relationalai.api.delete_database('my_db');
-```
-
-### List all Databases
-
-```sql
-SELECT * FROM relationalai.api.databases;
+SELECT * FROM relationalai.api.schemas;
 ```
