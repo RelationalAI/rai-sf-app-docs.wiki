@@ -1,7 +1,7 @@
 ## Application management roles
 * `all_admin`
   * Combination of all application roles
-  * _Recommended as the generic, full-permissioned application administrator role_
+  * _Recommended as the generic, fully-permissioned application administrator role_
 * `app_user`
   * Universal privileges that any user of the app should have; i.e. this role should be assigned to all other app roles
   * Observe state of the app and the RAI Service
@@ -17,7 +17,7 @@
 ## RAI resource application roles
 * `all_resource_admin`
   * Combines all RAI resource related application roles: `cdc_admin`, `eng_admin`, `schema_admin`, `all_schema_all`
-  * _Recommended as the generic, full-permissioned application user role_
+  * _Recommended as the generic, fully-permissioned application user role_
 * `cdc_admin`
   * Management of CDC
   * Assignment of engine as the CDC ingest engine
