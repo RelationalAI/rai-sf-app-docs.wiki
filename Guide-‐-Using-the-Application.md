@@ -47,6 +47,7 @@ See the [installation guide](https://github.com/RelationalAI/rai-sf-app-docs/wik
 
 
 ## RAI Schemas
+### Overview
 Data is stored in the RelationalAI application under RAI Schemas, which are special SF SQL schemas that map to a logically isolated unit of storage of data loaded into RAI. They come with SF SQL procedures, functions, and views to interact with/load into/unload from the RAI Schema, and also come with application roles that allow the application's administrator to give users the appropriate level and scope of privileges to the data stored within the RelationalAI application.
 
 ### CDC & Data Streams - Syncing SF Tables/Views to RAI
