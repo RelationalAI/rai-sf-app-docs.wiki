@@ -1,8 +1,6 @@
 ## Overview 
 
-The RelationalAI application supports one time data loads as well as replicating Snowflake tables and views into a RAI database.
-
-The `user` application role is required for operations described on this page.
+The RelationalAI application supports one time data loads as well as replicating Snowflake tables and views into a RAI Schema. In the following reference desctions the name of the RAI Schemas will be generalized as `<RAI Schema>`.
 
 ## One-time Data Load
 
@@ -13,36 +11,23 @@ value that uniquely identifies a row from the source table.
 Tables with [semi-structured](https://docs.snowflake.com/en/sql-reference/data-types-semistructured), [structured](https://docs.snowflake.com/en/sql-reference/data-types-structured), or [geospatial](https://docs.snowflake.com/en/sql-reference/data-types-geospatial) column types are currently not supported.
 
 ```sql
-CALL relationalai.api.load_data('database', 'engine', 'relation', system$reference('TABLE', 'source_table') );
+CALL relationalai.<RAI Schema>.load_data('engine', 'relation', system$reference('TABLE', 'source_table') );
 ```
 
 | Argument | Type | Description |
 |:---|:---|:---|
-| database | String | Name of the RelationalAI database to be used |
 | engine | String | Name of the engine to be used |
 | relation | String | Name of the relation to be created and/or inserted into |
 | table_reference | String | Reference generated using SYSTEM$REFERENCE with `SELECT` privileges on the source table to export |
 
+Application Role: `<RAI Schema>_rw`
+
 Example
 
 ```sql
-CALL relationalai.api.load_data('my_db', 'my_eng', 'nodes',
+CALL relationalai.<RAI Schema>.load_data('my_eng', 'nodes',
     system$reference('TABLE', 'sampledb.public.nodes'));
 ```
-
-### `api.load_data` Overloads
-
-```sql
-CALL relationalai.api.load_data('nodes',
-    system$reference('TABLE', 'sampledb.public.nodes'));
-```
-
-Overloads for `load_data` use the following default values for omitted arguments:
-
-| Argument | Default |
-|:---|:---|
-|database|[RAI_DATABASE](#use_database) setting|
-|engine|[RAI_ENGINE](#use_engine) setting|
 
 ## Syncing SF Tables/Views to RAI - Data Streams
 
@@ -56,17 +41,17 @@ must be recreated.
 Tables with [semi-structured](https://docs.snowflake.com/en/sql-reference/data-types-semistructured), [structured](https://docs.snowflake.com/en/sql-reference/data-types-structured), or [geospatial](https://docs.snowflake.com/en/sql-reference/data-types-geospatial) column types are currently not supported.
 
 ```sql
-CALL relationalai.api.create_data_stream(
+CALL relationalai.<RAI Schema>.create_data_stream(
     relationalai.api.object_reference('TABLE','sampledb.public.node'),
-    'rai_database',
     'relation');
 ```
 
 | Argument | Type | Description |
 |:---|:---|:---|
-| object reference | String | Generates a persistent reference to the object with `SELECT` privileges, and also passes the provided object type and object name to `api.create_data_stream`. The object name must be a fully qualified name (i.e. _db.schema.name_). |
-| rai_database | String | Name of the RelationalAI database to be used |
+| object reference | String | Generates a persistent reference to the object with `SELECT` privileges, and also passes the provided object type and object name to `create_data_stream`. The object name must be a fully qualified name (i.e. _db.schema.name_). |
 | relation | String | Name of the target relation |
+
+Application Role: `<RAI Schema>_cdc`
 
 #### Required Privileges
 A reference with select privileges on the source table allows delegation of the specific privilege to the application; this needs to be a persistent reference to ensure continued functionality. The reference is saved into one of the application's defined object references. The user generating this reference must have SELECT privileges on the table/view, and the table/view must have CHANGE_TRACKING enabled (e.g. by running `ALTER TABLE sampledb.public.node SET CHANGE_TRACKING=TRUE`); to do so you can:
@@ -79,13 +64,14 @@ A Data Stream's details, as well as the status of the data replication, can be i
 procedure. The combination of the source table's name and the target RAI database uniquely identifies a Data Stream.
 
 ```sql
-CALL relationalai.api.get_data_stream('sampledb.public.node', 'rai_database');
+CALL relationalai.<RAI Schema>.get_data_stream('sampledb.public.node');
 ```
 
 | Argument | Type | Description |
 |:---|:---|:---|
 | object name | String | The fully qualified name (i.e. _db.schema.name_) of the object |
-| rai_database | String | Name of the RelationalAI database to be used |
+
+Application Role: `<RAI Schema>_ro`
 
 The `status` column describes the state of the Data Stream resource (CREATING/CREATED/DELETING).
 
@@ -108,39 +94,45 @@ The `cdc_status` column describe the status of CDC functionality on the applicat
 Data Streams can be listed using the `data_streams` view:
 
 ```sql
-SELECT * from relationalai.api.data_streams;
+SELECT * from relationalai.<RAI Schema>.data_streams;
 ```
+
+Application Role: `<RAI Schema>_ro`
 
 ### List Data Stream Batches
 Data Stream Batch details and processing information can be listed using the `data_stream_batches` view. This view can
 help understand the progress of data replication to RAI, as well as diagnose errors in moving data from Snowflake to RAI.
 
 ```sql
-SELECT * from relationalai.api.data_stream_batches;
+SELECT * from relationalai.<RAI Schema>.data_stream_batches;
 ```
+
+Application Role: `<RAI Schema>_ro`
 
 ### Delete Data Stream
 Data Streams are deleted using the `delete_data_stream` procedure. The reference will be unregistered from the
 application, and the target relation is not deleted.
 
 ```sql
-CALL relationalai.api.delete_data_stream('sampledb.public.node', 'rai_database');
+CALL relationalai.<RAI Schema>.delete_data_stream('sampledb.public.node');
 ```
 
 | Argument | Type | Description |
 |:---|:---|:---|
 | object name | String | The fully qualified name (i.e. _db.schema.name_) of the object |
-| rai_database | String | Name of the RelationalAI database to be used |
+
+Application Role: `<RAI Schema>_cdc`
 
 ### Suspend/Resume Data Stream
 Data Streams are suspended and resumed respectively using the `suspend_data_stream` and `resume_data_stream` procedures.
 
 ```sql
-CALL relationalai.api.suspend_data_stream('sampledb.public.node', 'rai_database');
-CALL relationalai.api.resume_data_stream('sampledb.public.node', 'rai_database');
+CALL relationalai.<RAI Schema>.suspend_data_stream('sampledb.public.node');
+CALL relationalai.<RAI Schema>.resume_data_stream('sampledb.public.node');
 ```
 
 | Argument | Type | Description |
 |:---|:---|:---|
 | object name | String | The fully qualified name (i.e. _db.schema.name_) of the object |
-| rai_database | String | Name of the RelationalAI database to be used |
+
+Application Role: `<RAI Schema>_cdc`
