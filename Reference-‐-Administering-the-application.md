@@ -1,8 +1,6 @@
-## Overview
-
-The `admin` application role is required for operations described on this page.
-
 ## Service Management
+
+These commands require the `app_admin` application role.
 
 ### Start the Service
 Creates and starts the RelationalAI service.
@@ -31,13 +29,14 @@ CALL relationalai.app.resume_service();
 
 ## Managing Change Data Capture (CDC)
 
-CDC must be enabled on the application before Data Streams can be created. To do so, an engine must be assigned to load data into RAI; a Small engine dedicated to CDC is the recommended default, but a larger engine may be necessary depending on the amount of work it needs to do.
+CDC must be enabled on the application before Data Streams can be created. To do so, an engine must be assigned to load data into RAI; a `HighMem|S` engine dedicated to CDC is the recommended default, but a larger engine may be necessary depending on the amount of work it needs to do.
 
 Additionally, the EXECUTE TASK and EXECUTE MANAGED TASK privileges are required for CDC to work.
 
 ```sql
 CALL relationalai.api.setup_cdc('rai_engine');
 ```
+Application Role: `cdc_admin`
 
 | Argument | Type | Description |
 |:---|:---|:---|
@@ -48,6 +47,7 @@ This setup can be later changed with the same procedure, and inspected with the 
 ```sql
 CALL relationalai.api.cdc_status();
 ```
+Application Role: `app_user`
 
 CDC can be suspended and resumed with the `suspend_cdc` and `resume_cdc` procedures. This stops the processing of batches
 and prevents transactions from being sent to the CDC engine.
@@ -56,4 +56,5 @@ and prevents transactions from being sent to the CDC engine.
 CALL relationalai.api.suspend_cdc();
 CALL relationalai.api.resume_cdc();
 ```
+Application Role: `cdc_admin`
 
