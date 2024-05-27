@@ -39,11 +39,16 @@ end;
 
 A similar pattern can be employed to handle revocation of roles, other application roles, or even taking the application role to be granted as an argument.
 
+## RAI Engines
+RAI Engines are units of compute hosted on the compute pool(s) that the application is granted privileges to by an admin in the account. They are used for executing transactions against data stored in the RelationalAI application, much like Snowflake warehouses are used to execute queries against data stored in Snowflake's tables/views/etc. Similarly, the size of the RAI Engine (i.e. the INSTANCE_FAMILY of the compute pool) determines the complexity and/or amount of transactions that can be handled, and how long it takes to execute those transactions.
+
+See the [installation guide](https://github.com/RelationalAI/rai-sf-app-docs/wiki/Guide-%E2%80%90-Initial-Required-Setup-Steps) for instructions on associating compute pools to the application, and the reference section for details on managing RAI Engines.
 
 
+## RAI Schemas
+Data is stored in the RelationalAI application under RAI Schemas, which are special SF SQL schemas that map to a logically isolated unit of storage of data loaded into RAI. They come with SF SQL procedures, functions, and views to interact with/load into/unload from the RAI Schema, and also come with application roles that allow the application's administrator to give users the appropriate level and scope of privileges to the data stored within the RelationalAI application.
 
-
-## CDC & Data Streams - Syncing SF Tables/Views to RAI
+### CDC & Data Streams - Syncing SF Tables/Views to RAI
 
 The RelationalAI application uses Snowflake's change tracking functionality to enable replicating a Snowflake
 table and the changes made to it into a relation inside a RAI database. A Data Stream is an application resource that
