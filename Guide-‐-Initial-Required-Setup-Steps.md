@@ -145,29 +145,9 @@ CALL relationalai.app.start_service('rai_compute_pool','rai_warehouse');
 Note that the objects' identifiers are passed as strings, and directly as an identifier.
 
 
-## 5. Application Roles
+## 5. Configure the application
 
-The application contains two roles, `admin` and `user`.
-
-- The `user` role can run create engines, databases, and run queries.
-- The `admin` role manages the application and services, in addition to all the privileges assigned to the `user` role.
-
-### Granting access to users
-
-By default the role used to install the app inherits the admin role for the application.
-You can assign `admin` or `user` roles to other roles in your account.
-
-```sql
--- In your account, create a role specific for accessing the app
-CREATE ROLE rai_user;
--- Link the app's user role to the created role
-GRANT APPLICATION ROLE relationalai.user TO ROLE rai_user;
-```
-
-### Setup CDC for creating data streams
-In order to read data from Snowflake Tables, you must first set up a "data stream" from the Snowflake tables to the RAI model.
-Please see the CDC section of the guide:
-* [[Reference-‐-Administering-the-application#managing-change-data-capture-cdc]]
+See the [Guide ‐ Using the Application](https://github.com/RelationalAI/rai-sf-app-docs/wiki/Guide-%E2%80%90-Using-the-Application) page for information on further configuration, such as enabling CDC, and granting access on the application to roles in the Snowflake account.
 
 
 ## 6. Keep the App Up-to-Date by Applying Weekly Upgrades
