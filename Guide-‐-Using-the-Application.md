@@ -97,4 +97,4 @@ performs the replication of data from a Snowflake table to a RAI relation.
 Every minute, the Data Stream collects changes made to the table into a Batch. Separately, the app's
 change data capture (CDC) task checks for Batches to load into RAI once a minute.
 
-CDC functionality on the application must be enabled by an application admin.
+CDC functionality on the application must be enabled by an application admin; see the [reference documentation](Reference-‐-Administering-the-application#managing-change-data-capture-cdc) for the specific commands.
