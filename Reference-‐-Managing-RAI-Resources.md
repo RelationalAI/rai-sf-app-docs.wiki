@@ -115,3 +115,17 @@ SELECT * FROM relationalai.api.schemas;
 ```
 
 Application Role: `schema_viewer`
+
+### Upgrading RAI Schemas
+
+RAI Schemas are upgraded automatically when the RAI Application is upgraded. In the event that something went wrong with a RAI Schema upgrade, they can manually be upgraded with the following procedures.
+
+```sql
+-- upgrade MY_SCHEMA
+CALL relationalai.api.upgrade_schema('my_schema');
+
+-- alternatively, upgrade all RAI Schemas
+CALL api.upgrade_schemas();
+```
+
+Application Role: `schema_admin`
