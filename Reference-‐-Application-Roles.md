@@ -1,6 +1,4 @@
-### RAI Application Roles
-
-**Application management roles**
+## Application management roles
 * `all_admin`
   * Combination of all application roles
   * _Recommended as the generic, full-permissioned application administrator role_
@@ -16,7 +14,7 @@
 * `sensitive_logs`
   * View logs that span engines/DBs
 
-**RAI resource application roles**
+## RAI resource application roles
 * `all_resource_admin`
   * Combines all RAI resource related application roles: `cdc_admin`, `eng_admin`, `schema_admin`, `all_schema_all`
   * _Recommended as the generic, full-permissioned application user role_
@@ -49,7 +47,7 @@
 * all_schema_all
   * Combines `all_schema_rw` and `all_schema_cdc`
 
-**RAI Schema level application roles**
+## RAI Schema level application roles
 * `<schema>_ro`
   * List transactions of this RAI Schema
   * Read-only transactions on this RAI Schema
