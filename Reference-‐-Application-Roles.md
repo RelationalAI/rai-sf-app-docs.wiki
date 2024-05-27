@@ -38,13 +38,13 @@
   * Interact with outputs of transactions of all RAI Schemas
   * List/get actions data streams on all RAI Schemas
   * Superset of `eng_user`, `schema_viewer`, `app_user`, and `<schema>_ro`
-* all_schema_rw
+* `all_schema_rw`
   * Create read/write transactions on all RAI Schemas
   * Superset of `all_schema_ro` and `<schema>_rw`
-* all_schema_cdc
+* `all_schema_cdc`
   * Manage data streams on all RAI Schemas
   * Superset of `<schema>_cdc`
-* all_schema_all
+* `all_schema_all`
   * Combines `all_schema_rw` and `all_schema_cdc`
 
 ## RAI Schema level application roles
