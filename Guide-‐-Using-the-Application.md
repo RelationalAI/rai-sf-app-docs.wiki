@@ -1,7 +1,10 @@
 ## Application Roles
 
 ### Overview
-Application Roles are roles defined by the RAI Application that expose sets of privileges to the consumer, which can then be composed to fit the access control requirements of the Snowflake account. The owner of the application is automatically granted all of the application’s application roles, and is responsible for delegating the application roles to the roles in their account. The application owner can created procedures to delegate the assignment of an application role to other roles. For example:
+Application Roles are roles defined by the RAI Application that expose sets of privileges to the consumer, which can then be composed to fit the access control requirements of the Snowflake account. The owner of the application is automatically granted all of the application’s application roles, and is responsible for assigning the application roles to the roles in their account.
+
+### Delegating application role assignment
+The application owner can create procedures to delegate the assignment of an application role to other roles. For example:
 
 ```SQL
 create procedure sampledbadmint.grant_app_admin(target_role string)
