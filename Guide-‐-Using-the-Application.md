@@ -1,7 +1,13 @@
 ## Application Roles
 
 ### Overview
-Application Roles are roles defined by the RAI Application that expose sets of privileges to the consumer, which can then be composed to fit the access control requirements of the Snowflake account. The owner of the application is automatically granted all of the application’s application roles, and is responsible for assigning the application roles to the roles in their account.
+Application Roles are roles defined by the RAI Application that expose sets of privileges to the consumer, which can then be composed to fit the access control requirements of the Snowflake account. The owner of the application is automatically granted all of the application’s application roles, and is responsible for assigning the application roles to the roles in their account, e.g.
+
+```SQL
+grant application role relationalai.app_admin to role app_mgmt;
+```
+
+For more details see the [Snowflake documentation on application roles](https://docs.snowflake.com/en/developer-guide/native-apps/creating-setup-script#label-native-apps-app-roles-about).
 
 ### Delegating application role assignment
 The application owner can create procedures to delegate the assignment of an application role to other roles. For example:
@@ -21,7 +27,6 @@ end;
 
 A similar pattern can be employed to handle revocation of roles, other application roles, or even taking the application role to be granted as an argument.
 
-For more details see the [Snowflake documentation on application roles](https://docs.snowflake.com/en/developer-guide/native-apps/creating-setup-script#label-native-apps-app-roles-about).
 
 ### RAI Application Roles
 
