@@ -1,6 +1,3 @@
-## Overview
-
-The `user` application role is required for operations described on this page.
 
 ## Engine Management
 
@@ -15,6 +12,8 @@ CALL relationalai.api.create_engine('my_eng', 'my_compute_pool', 'HighMem|S');
 | engine_name | String | Name of the engine to be used, must meet SF's [identifier requirements for unquoted object identifiers](https://docs.snowflake.com/en/sql-reference/identifiers-syntax) |
 | compute_pool_name | String | Name of the compute pool to run this engine |
 | engine_size | String | Engine size |
+
+Application Role: `eng_admin`
 
 > _**Note**
 > The engine size arguments must match the instance family of the compute pool you pass in.
@@ -53,11 +52,16 @@ CALL relationalai.api.create_engine('my_eng', 'my_compute_pool', 'HighMem|S', ar
 CALL relationalai.api.get_engine('my_eng');
 ```
 
+Application Role: `eng_user`
+
 ### Delete an Engine
 
 ```sql
 CALL relationalai.api.delete_engine('my_eng');
 ```
+
+Application Role: `eng_admin`
+
 #### Force deleting an engine that is used as a CDC engine
 Note that the deletion of an engine that is used as a CDC engine is restricted. To change CDC to use a different engine, use the `SETUP_CDC` command. You can force delete a CDC engine by passing in the optional `FORCE_DELETE` argument:
 ```sql
@@ -70,6 +74,8 @@ CALL relationalai.api.delete_engine('my_eng', true);
 SELECT * FROM relationalai.api.engines;
 ```
 
+Application Role: `eng_user`
+
 ## RAI Schema Management
 
 ### Create a RAI Schema
@@ -77,6 +83,8 @@ SELECT * FROM relationalai.api.engines;
 ```sql
 CALL relationalai.api.create_schema('my_schema');
 ```
+
+Application Role: `schema_admin`
 
 Creates a new RAI Schema, along with the SQL objects inside and a set of new application roles for assign privileges specifically for the RAI Schema.
 
@@ -86,6 +94,8 @@ Creates a new RAI Schema, along with the SQL objects inside and a set of new app
 CALL relationalai.api.clone_schema('my_schema_clone', 'my_schema');
 ```
 
+Application Role: `schema_admin`
+
 Only the data is cloned. A new set of application roles is created for the new RAI Schema, and SQL tables that exist in the original schema are not copied over.
 
 ### Delete a RAI Schema
@@ -94,6 +104,8 @@ Only the data is cloned. A new set of application roles is created for the new R
 CALL relationalai.api.delete_schema('my_schema');
 ```
 
+Application Role: `schema_admin`
+
 Deletes the RAI Schema and all SQL objects (tables, UDFS procs) and RAI Resources (Data Streams) under it.
 
 ### List all RAI Schemas
@@ -101,3 +113,5 @@ Deletes the RAI Schema and all SQL objects (tables, UDFS procs) and RAI Resource
 ```sql
 SELECT * FROM relationalai.api.schemas;
 ```
+
+Application Role: `schema_viewer`
