@@ -34,7 +34,7 @@ CDC must be enabled on the application before Data Streams can be created. To do
 Additionally, the EXECUTE TASK and EXECUTE MANAGED TASK privileges are required for CDC to work.
 
 ```sql
-CALL relationalai.api.setup_cdc('rai_engine');
+CALL relationalai.app.setup_cdc('rai_engine');
 ```
 Application Role: `cdc_admin`
 
@@ -45,7 +45,7 @@ Application Role: `cdc_admin`
 This setup can be later changed with the same procedure, and inspected with the `cdc_status` procedure.
 
 ```sql
-CALL relationalai.api.cdc_status();
+CALL relationalai.app.cdc_status();
 ```
 Application Role: `app_user`
 
@@ -53,8 +53,8 @@ CDC can be suspended and resumed with the `suspend_cdc` and `resume_cdc` procedu
 and prevents transactions from being sent to the CDC engine.
 
 ```sql
-CALL relationalai.api.suspend_cdc();
-CALL relationalai.api.resume_cdc();
+CALL relationalai.app.suspend_cdc();
+CALL relationalai.app.resume_cdc();
 ```
 Application Role: `cdc_admin`
 
