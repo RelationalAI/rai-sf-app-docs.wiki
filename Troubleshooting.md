@@ -43,3 +43,13 @@ order by qh.start_time asc
 ```
 
 This query needs to be defined in user space of the Snowflake account since it relies on the `information_schema`, which the application cannot access due to limitations imposed on Snowflake Native Applications and Stored Procedures.
+
+
+### Reduce RAI App associated costs
+
+An idle RAI App still consists of one or more _active_ SPCS services that run in the Service and Engine Compute Pools and they need occasional access to the Servcie's SF Warehouse during upgrades/restarts and during periodic operations like metadata cleanup every couple of hours. If a customer is concerned about these Warehouse and Compute Pools costs, it's recommended to:
+
+- Stop all the RAI engines via `CALL relationalai.api.delete_engine('<eng name>');`
+- Drop the RAI service via `CALL relationalai.app.drop_service();`
+
+For extra protection, the SF Warehouse used by the RAI Service can be suspended and have its `auto_resume = false`. Similarly, the associated Compute Pools can be suspended and have their `auto_resume = false`.
