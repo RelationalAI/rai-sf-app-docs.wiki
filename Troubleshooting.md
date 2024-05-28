@@ -45,7 +45,7 @@ order by qh.start_time asc
 This query needs to be defined in user space of the Snowflake account since it relies on the `information_schema`, which the application cannot access due to limitations imposed on Snowflake Native Applications and Stored Procedures.
 
 
-### Reduce RAI App associated costs
+### Reduce RAI App operating costs
 
 An idle RAI App still consists of one or more _active_ SPCS services that run in the Service and Engine Compute Pools and they need occasional access to the Servcie's SF Warehouse during upgrades/restarts and during periodic operations like metadata cleanup every couple of hours. If a customer is concerned about these Warehouse and Compute Pools costs, it's recommended to:
 
