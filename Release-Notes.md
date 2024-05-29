@@ -23,7 +23,7 @@
 * The rel-compat model is no longer included in new databases and when the update libraries procedure is run, it will be removed.
   * In the last release we started emitting warnings for any usage of relations in this model. If you didn’t see anything then, you should be unaffected.
 * CoreRel deprecation warnings will be emitted for any Rel that does not conform to the  CoreRel grammar.
-  * Please see [the cheat sheet](https://docs.google.com/document/d/12LUQdRed7P5EqQI1D7AYG4Q5gno9uKqy32i3kvAWPCA/edit) for details on CoreRel and how to migrate old Rel to CoreRel. This link is also included in all relevant deprecation warnings.
+  * Please see [the cheat sheet](https://rel.sc/corerel) for details on CoreRel and how to migrate old Rel to CoreRel. This link is also included in all relevant deprecation warnings.
 
 ### New features and enhancements
 * Introduced two customer face engine sizes, i.e., HighMem|S and HighMem|M.
