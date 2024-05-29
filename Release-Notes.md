@@ -1,3 +1,28 @@
+## May 24, 2024 2:15pm PT - 2024.5.24-a53c93ab (with Breaking Changes)
+
+### Breaking changes
+* The rel-compat model is no longer included in new databases and when the update libraries procedure is run, it will be removed.
+* > In the last release we started emitting warnings for any usage of relations in this model. If you didn’t see anything then, you should be unaffected.
+* CoreRel deprecation warnings will be emitted for any Rel that does not conform to the  CoreRel grammar
+* > Please see [the cheat sheet](https://docs.google.com/document/d/12LUQdRed7P5EqQI1D7AYG4Q5gno9uKqy32i3kvAWPCA/edit) for details on CoreRel and how to migrate old Rel to CoreRel. This link is also included in all relevant deprecation warnings.
+
+### New features and enhancements
+* Introduced two customer face engine sizes, i.e., HighMem|S and HighMem|M.
+* Introduced two more rai transaction states, i.e, Queued and Running. 
+* Introduced erp profiling endpoints to allow engine profiling in SPCS. 
+* Enhanced transaction aborted reasons and http return codes. 
+* Libraries are now versioned. They each have a version relation (e.g. ::std::version) that can be queried, logged, and returned after library updates.
+* Improved edge case handling for label propagation, Louvain, and Infomap.
+* On-the-fly validation of edge weights for label propagation, Louvain, and Infomap. (NaN weights, +/-Inf weights, and multiple-weight edges now yield empty results and a validation failure report rather than triggering exceptions.)
+* Introduced RAI Schema feature. (https://github.com/RelationalAI/rai-sf-app-docs/wiki/Guide-%E2%80%90-Using-the-Application#rai-schemas)
+* Added new application roles to allow finer control of privileges. (https://github.com/RelationalAI/rai-sf-app-docs/wiki/Guide-%E2%80%90-Using-the-Application#application-roles)
+* Application level CDC management procedures have been moved under the `app` schema (`setup_cdc`, `cdc_status`, `resume_cdc`, `suspend_cdc`). The versions in the `api` schema will be deprecated in a later release.
+* Added a variant of `exec_into` that infers column names and types from the Rel query, removing the need to explicitly specify them.
+
+### Fixes
+* Power (^) now has the same error-on-overflow semantics as all other arithmetic operations.
+* Typeof no longer leaves behind runtime cruft, which could cause erroneous result filtering.
+
 ## May 15, 2024 9:35am PT - 2024.5.13-374ee28b (with Breaking Changes)
 
 ### Breaking changes
