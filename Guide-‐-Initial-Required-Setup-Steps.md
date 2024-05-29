@@ -11,7 +11,7 @@ Please follow along with this guide, in order, and complete the setup steps.
 
 1. Consent to privileges required to run the application
 1. Create compute pools and a warehouse and grant privileges on them to the app
-1. To enable support, on-demand telemetry must be shared with RAI's provider account
+1. To enable support, continuous telemetry must be shared with RAI's provider account
 1. Start the application's service
 1. Assign the application's roles to the roles in your account as appropriate
 
@@ -88,9 +88,9 @@ GRANT USAGE ON WAREHOUSE rai_warehouse TO APPLICATION RelationalAI;
 ```
 
 
-## 3. Share On-Demand Telemetry with Provider Account
+## 3. Share Continuous Telemetry with Provider Account
 
-The following steps will ensure on-demand telemetry data produced by the RAI native app services is shared
+The following steps will ensure Continuous telemetry data produced by the RAI native app services is shared
 with the provider account by default. 
 
 ### Set Up an Event Table for your Account
@@ -114,7 +114,7 @@ ALTER ACCOUNT SET EVENT_TABLE = <db_name>.<schema_name>.<event_table_name>;
 
 ### Consent to sharing events emitted by the app with RelationalAI
 
-To consent to and enable on-demand telemetry sharing with the RAI provider account, run the following.
+To consent to and enable continuous telemetry sharing with the RAI provider account, run the following.
 
 ```sql
 USE ROLE ACCOUNTADMIN;
