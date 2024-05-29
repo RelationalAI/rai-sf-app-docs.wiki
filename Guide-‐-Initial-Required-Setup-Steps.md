@@ -90,7 +90,7 @@ GRANT USAGE ON WAREHOUSE rai_warehouse TO APPLICATION RelationalAI;
 
 ## 3. Share Continuous Telemetry with Provider Account
 
-The following steps will ensure Continuous telemetry data produced by the RAI native app services is shared
+The following steps will ensure continuous telemetry data produced by the RAI native app services is shared
 with the provider account by default. 
 
 ### Set Up an Event Table for your Account
