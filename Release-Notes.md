@@ -2,14 +2,14 @@
 
 ### New features and enhancements
 * Improvements to the `::graphlib::directed` and `::graphlib::undirected` constructors. These constructors now:
- 1. directly accept an edge/weight list, as they did previously, and yield the same result for valid graphs;
- 2. can also accept a relation containing an `:edge` relation, a `:node` relation, both, or neither (matching our other parameterized algorithms);
- 3. perform basic validation of the provided edge/weight/node relations. The following validations are currently supported:
-  * node relation is exclusively arity one,
-  * edge/weight relation is exclusively arity two or exclusively arity three, 
-  * and arity-three edge (i.e. weight) relations are functions i.e. do not contain multiple-weight edges);
- 4. yield false if the constructor arguments do not validate; and
- 5. can provide a report on the validation failure if `:diagnostics` are requested.
+  1. directly accept an edge/weight list, as they did previously, and yield the same result for valid graphs;
+  2. can also accept a relation containing an `:edge` relation, a `:node` relation, both, or neither (matching our other parameterized algorithms);
+  3. perform basic validation of the provided edge/weight/node relations. The following validations are currently supported:
+   * node relation is exclusively arity one,
+   * edge/weight relation is exclusively arity two or exclusively arity three, 
+   * and arity-three edge (i.e. weight) relations are functions i.e. do not contain multiple-weight edges);
+  4. yield false if the constructor arguments do not validate; and
+  5. can provide a report on the validation failure if `:diagnostics` are requested.
 
 * Enhanced http return codes if the RelationalAI transaction is aborted or canceled. 
 
