@@ -23,9 +23,9 @@ The engine assigned to run CDC transactions (via relationalai.api.setup_cdc
 ) is upgraded the same way; ensure the name does not change!
 
 ### Upgrade REL Libraries
-To upgrade REL Libraries, run the following command for every existing database:
+To upgrade REL Libraries, run the following command for every existing RAI Schema:
 ```sql
-CALL relationalai.api.update_libraries(<db_name>, <engine_name>);
+CALL relationalai.api.update_libraries(<schema_name>, <engine_name>);
 ```
 
 > Note you need an updated engine to perform the upgrade, so make sure to upgrade your engine first.
