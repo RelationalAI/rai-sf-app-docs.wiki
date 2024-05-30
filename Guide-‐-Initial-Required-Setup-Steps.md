@@ -37,7 +37,7 @@ Compute resources must be created and privileges on them granted to the app.
 The app needs a pool to run a persistent central service (`rai_compute_pool` below), as well as additional pools to host
 the desired engine sizes in your account.
 
-These compute pools need to be exclusive to the app. If the app is reinstalled, they will need dropped (`DROP COMPUTE POOL 'my_compute_pool'`) and created again.
+These compute pools need to be exclusive to the app. If the app is reinstalled, they will need to be dropped (`DROP COMPUTE POOL 'my_compute_pool'`) and created again.
 
 ```sql
 CREATE COMPUTE POOL IF NOT EXISTS rai_compute_pool
