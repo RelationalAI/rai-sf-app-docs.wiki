@@ -1,6 +1,6 @@
 # Welcome to RelationalAI
 
-Once you have installed the application, there are are additional steps that **must** be followed for the application to work properly.
+Once you have installed the application, there are additional steps that **must** be followed for the application to work properly.
 
 Please follow along with this guide, in order, and complete the setup steps.
 
