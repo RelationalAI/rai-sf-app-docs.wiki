@@ -75,7 +75,7 @@ See the [Snowflake documentation](https://docs.snowflake.com/en/sql-reference/sq
 
 ## Create a Compute Warehouse
 
-> _Warehouses will have a default concurrency level of 8. Each of the RelationalAI engines can issue approximately 4 queries concurrently. If you have have multiple engines running, consider updating the warehouse default `MAX_CONCURRENCY_LEVEL` value. For details about warehouse concurrency and possible impacts please refer to this [Snowflake doc](https://docs.snowflake.com/en/user-guide/warehouses-considerations)._
+> _Warehouses will have a default concurrency level of 8. Each of the RelationalAI engines can issue approximately 4 queries concurrently. If you have multiple engines running, consider updating the warehouse default `MAX_CONCURRENCY_LEVEL` value. For details about warehouse concurrency and possible impacts please refer to this [Snowflake doc](https://docs.snowflake.com/en/user-guide/warehouses-considerations)._
 
 ```sql
 CREATE WAREHOUSE IF NOT EXISTS rai_warehouse WITH
