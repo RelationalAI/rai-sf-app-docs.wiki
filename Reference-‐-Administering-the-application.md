@@ -49,6 +49,11 @@ CALL relationalai.app.cdc_status();
 ```
 Application Role: `app_user`
 
+`relationalai.app.cdc_status` returns three fields:
+* cdc_engine_name: the engine assigned to execute data load transactions for CDC
+* cdc_task_status: the status of the Snowflake Task that coordinates data load transactions for CDC; can be ‘started’ or ‘suspended’
+* cdc_task_info: additional info about the CDC task from the DESC TASK command
+
 CDC can be suspended and resumed with the `suspend_cdc` and `resume_cdc` procedures. This stops the processing of batches
 and prevents transactions from being sent to the CDC engine.
 
