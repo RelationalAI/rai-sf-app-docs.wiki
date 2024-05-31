@@ -29,6 +29,11 @@ level privileges".
 The EXECUTE TASK and EXECUTE MANAGED TASK privileges are required to use change data capture (CDC) to
 replicate Snowflake tables to RAI. The "Privileges to objects" section can be ignored at this stage.
 
+---
+
+**You can either continue to follow the steps below or use this link to copy all of the SQL commands from below [[QuickStart for Fresh Installed Native App|Reference-‐-QuickStartFreshNativeAppInstall]]**
+
+---
 
 ## 2. Create Compute Pools
 
