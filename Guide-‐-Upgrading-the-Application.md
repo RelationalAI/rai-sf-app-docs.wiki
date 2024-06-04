@@ -4,6 +4,11 @@ When the RAI Native Application is upgraded, all the objects in the application 
 
 > You don’t need to recreate compute pools after an upgrade; that’s only necessary if you reinstall the application.
 
+### Checking the Installed Version of RAI Application
+```sql
+SELECT relationalai.app.get_release();
+```
+
 ### Suspend CDC
 
 If CDC is enabled on the application, suspend it by running:
