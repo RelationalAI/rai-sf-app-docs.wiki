@@ -1,3 +1,21 @@
+## June 5, 2024 4:00pm PT - 2024.6.2-13c3ad48 (with Breaking Changes)
+
+### Breaking changes
+* Label propagation, Louvain, and Infomap were augmented with convergence acceleration strategies that significantly reduce end-to-end run times. These convergence acceleration strategies also change results in a manner similar in kind and degree to changing the randomization seed. (Where community structure is unambiguous, community assignments are unlikely to change. Where community structure is ambiguous, community assignments may change, nominally to an equivalently correct assignment.)
+
+### New features and enhancements
+* Enhanced retry and http return code if the engine is in pending or failed status. 
+* Two new engine states were introduced: orphaned & gone. Each represents an (inconsistent) state of missing engine information.
+
+### Fixes
+* Improved handling of outlining in the presence of untyped variables
+* 0.0 = -0.0 now consistently returns true
+* Enforce that extension of declarations in other namespaces only works when that relation has already been declared in that other namespace
+* Fixed recording of consumption of engines created with the HighMem|S and HighMem|M sizes
+
+
+
+
 ## May 29, 2024 9:44am PT - 2024.5.26-8cc76ff4
 
 ### New features and enhancements
