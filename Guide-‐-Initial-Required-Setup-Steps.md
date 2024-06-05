@@ -131,7 +131,7 @@ ALTER APPLICATION <app_name> SET SHARE_EVENTS_WITH_PROVIDER = TRUE;
 
 NOTE: Additional telemetry data will be stored in a local stage within your account that can be reviewed and shared
 on-demand at your discretion.
-Please refer to the [On-demand telemetry sharing runbook](https://docs.google.com/document/d/1rxXdsPYLqNwmkw2kvB2MUKXxLUOLfYp6euwksJZxE48/edit?usp=sharing)
+Please refer to the [On-demand telemetry sharing runbook](https://relationalai.atlassian.net/wiki/spaces/SPCS/pages/468418571/On-Demand+Sharing+Runbook)
 for more details.
 
 
