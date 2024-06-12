@@ -1,3 +1,21 @@
+## June 12, 2024 11:00am PT - 2024.6.9-4f839d19 (with Breaking Changes)
+
+### Breaking changes
+* Infomap’s ergodic node visit frequency calculations have changed, improving accuracy and convergence rate. Community assignments may change, nominally to an equivalent or more correct assignment.
+
+### New features and enhancements
+* Increased the database name length limit from 63 to 200.
+* Excluded engines in pre-pending state in list engines api.
+* Exposed engine name in get_transaction and list transactions apis
+* When possible, the path that was in the process of being exported is now reported when a runtime exception happens during CSV export
+* Performance improvements for label propagation, Louvain, and Infomap.
+
+### Fixes
+* Constant fold missing = missing to true
+* The mirror metamodel was incorrectly reporting some generated_from dependencies in the eval phase as declarations when they were in fact base relations - this has been corrected
+* In some cases, the range was not reported with a runtime exception when it could have been. These ranges are now present.
+
+
 ## June 5, 2024 4:00pm PT - 2024.6.2-13c3ad48 (with Breaking Changes)
 
 ### Breaking changes
