@@ -1,3 +1,27 @@
+## June 28, 2024 1:30pm PT - 2024.6.24-0b8f1e67 (with Breaking Changes)
+
+### Breaking changes
+* Deprecated procedures/functions `api.use_database`, `api.get_database`, `api.use_engine`, and `api.get_engine` have been removed, along with procedure overloads that relied on these implicit values (`api.load_data`, `api.exec`, `api.exec_into`). Explicit arguments should be used instead.
+* Deprecated CDC management procedures in the `api` schema have been removed. The equivalent versions in the `app` schema should be used instead.
+
+### New features and enhancements
+* Introduced new engine sizes HIGHMEM_X64_S and HIGHMEM_X64_M to depreciate the engine size HighMem|S and HighMem|M.
+* Improved retry handling for transactions. 
+  * Abort non-retriable transactions directly.
+  * Return an error if a transaction occurs during engine provisioning.
+* Improved validation during data stream creation:
+  * Column type validation is now performed when data streams are created. Previously the validation would be done when the data streams ran, leading to a delayed and unobvious failure response.
+  * Added a check to ensure that the target relation of a data stream is empty during data stream creation.
+  * Errors due to incorrect table references have been made clearer.
+* Data streams now write a unique ID column into the target relation to make it easier and more efficient to retrieve the full set of IDs of the relation.
+* The `api.get_engine` UDF and `api.engines` view now return the compute pool that each engine service is hosted in.
+* Better support for data loading natives when used in combination with outline abstractions.
+
+### Fixes
+* Fix bug where a relative namespace path that happened to match a fully qualified namespace path would resolve the fully qualified path.
+* Improve heuristic for emitting arity mismatch diagnostics on partial applications.
+* loose_eq definition now uses ::std::mirror::try_convert so that any custom overloads of the latter will get used in evaluating loose_eq.
+
 ## June 12, 2024 11:00am PT - 2024.6.9-4f839d19 (with Breaking Changes)
 
 ### Breaking changes
