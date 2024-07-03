@@ -1,3 +1,15 @@
+## July 03, 2024 9:30am PT - 2024.7.1-3596ea5d
+
+### New features and enhancements
+* Fixed an issue where the first set of concurrent transactions against a newly created database could fail.
+* Deleting the CDC engine using `api.delete_engine(<engine>, true)` will now suspend CDC as well.
+* Added two new columns `last_transaction_id` and `errors` to the results of `api.get_data_stream` to improve Data Stream debuggability.
+* Added a `api.data_stream_errors` view to expose Data Stream errors.
+
+### Fixes
+* CoreRel deprecation warnings now have their own code of COREREL_DEPRECATION instead of presenting as a PARSE_PROBLEM.
+
+
 ## June 28, 2024 1:30pm PT - 2024.6.24-0b8f1e67 (with Breaking Changes)
 
 ### Breaking changes
