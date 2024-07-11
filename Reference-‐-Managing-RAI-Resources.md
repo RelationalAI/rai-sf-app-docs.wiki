@@ -20,9 +20,9 @@ Application Role: `eng_admin`
 > The compute pool does not need to be the same compute pool that was used to start the service._
 
 |Size|Instance Family|
-|:---|:---|
-|HighMem\|S|  HIGHMEM_X64_S|
-|HighMem\|M| HIGHMEM_X64_M|
+|:---|:---|:---|
+|"M"|HighMem\|S|  HIGHMEM_X64_S|
+|"XL"|HighMem\|M| HIGHMEM_X64_M|
 
 #### Create an Engine with External Access Integrations
 
