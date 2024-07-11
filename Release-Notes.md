@@ -1,3 +1,14 @@
+## July 11, 2024 11:00am PT - 2024.7.7-3793050c
+
+### New features and enhancements
+* While using `api.exec` to start a transaction, if the response size exceeds the Snowflake response limit, RAI will return an error directly instead of a Snowflake error.
+* The abs function now supports Period types (Year, Month, Day, Millisecond, etc.)
+  * Example: equal(abs[^Day[-5]], ^Day[5])
+
+### Fixes
+* Improved the error message for cases where the arity of a vararg native cannot be determined. Previously, this threw an INTERNAL_COMPILER_ERROR. It now throws an UNKNOWN_ARITY error.
+
+
 ## July 03, 2024 9:30am PT - 2024.7.1-3596ea5d
 
 ### New features and enhancements
