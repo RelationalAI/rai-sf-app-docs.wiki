@@ -19,10 +19,10 @@ Application Role: `eng_admin`
 > The engine size arguments must match the instance family of the compute pool you pass in.
 > The compute pool does not need to be the same compute pool that was used to start the service._
 
-|Size|Instance Family|
+|TshirtSize|Size|Instance Family|
 |:---|:---|:---|
-|\"M\"|HighMem\|S|  HIGHMEM_X64_S|
-|\"XL\"|HighMem\|M| HIGHMEM_X64_M|
+| "M"|HighMem\|S|  HIGHMEM_X64_S|
+| "XL"|HighMem\|M| HIGHMEM_X64_M|
 
 #### Create an Engine with External Access Integrations
 
