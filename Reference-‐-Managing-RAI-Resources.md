@@ -21,8 +21,8 @@ Application Role: `eng_admin`
 
 |Size|Instance Family|
 |:---|:---|:---|
-|"M"|HighMem\|S|  HIGHMEM_X64_S|
-|"XL"|HighMem\|M| HIGHMEM_X64_M|
+|\"M\"|HighMem\|S|  HIGHMEM_X64_S|
+|\"XL\"|HighMem\|M| HIGHMEM_X64_M|
 
 #### Create an Engine with External Access Integrations
 
