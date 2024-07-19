@@ -1,3 +1,8 @@
+## July 18, 2024 12:31pm PT - hotfix-2024.7.15-7710f36e
+
+### Fixes
+* Resolved a vulnerability that could lead to tokens being logged.
+
 ## July 11, 2024 11:00am PT - 2024.7.7-3793050c
 
 ### New features and enhancements
