@@ -1,3 +1,16 @@
+## July 25, 2024 8:55am PT - 2024.7.21-16d66adf
+
+### New features and enhancements
+- The RAI Service can now be run with resources created and managed by the application (a X-SMALL warehouse and 1-node CPU_X64_S compute pool) , using the `relationalai.app.create_service()` procedure. To do so, the app now requires the CREATE WAREHOUSE and CREATE COMPUTE POOL privileges. The existing `relationlai.app.start_service(<compute pool>, <warehouse>)` procedure using user-provided resources can still be used, but it is now a deprecated path and will be entirely removed in a future release.
+  - To transition existing installations to the RAI Service hosted on app-managed resources, run the commands below; this will result in a brief downtime of the app (~2-5 minutes). 
+```
+grant create compute pool on account to application relationalai;
+grant create warehouse on account to application relationalai;
+call relationalai.app.drop_service();
+call relationalai.app.create_service();
+```
+- Lowered the memory and cpu resources for engines of the HIGHMEM_X64_S and HIGHMEM_X64_M sizes based on snowflake recommendations.
+
 ## July 18, 2024 12:31pm PT - hotfix-2024.7.15-7710f36e
 
 ### Fixes
