@@ -1,9 +1,2 @@
-# RelationalAI Snowflake App Wiki
-
-* [[Release Notes|Release-Notes]]
-* Introductory Guides
-  * [[Initial setup|Guide-‐-Initial-Required-Setup-Steps]]
-  * [[Using the application|Guide-‐-Using-the-Application]]
-  * [[Upgrading the application (Required every week)|Guide-‐-Upgrading-the-Application]]
-
-See the Pages sidebar for additional content.
+# [[Release Notes|Release-Notes]]
+# [Upcoming Changes and Deprecations](https://github.com/RelationalAI/rai-sf-app-docs/wiki/Release-Notes-%E2%80%90-Upcoming-Changes-and-Deprecations)
