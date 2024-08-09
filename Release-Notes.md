@@ -12,7 +12,7 @@
   - A procedure `relationalai.api.alter_engine_pool_node_limits(<size>, <min>, <max>)` has been added to help manage limits on how many of 
     each engine size can be created with the application.
 
-Fixes
+### Fixes
 - A bug has been fixed where certain uncommon type conversions caused a system internal error
 
 ## July 31, 2024 12:47pm PT - 2024.7.29-89bd1051
