@@ -1,3 +1,20 @@
+## Aug 08, 2024 6:30pm PT - 2024.8.4-3ba20eef
+### New features and enhancements
+- Engines can now be hosted on resources created and managed by the application, using the `relationalai.api.create_engine(<name>, <size>)` procedure. The existing variants of the `relationlai.api.create_engine()` procedure that take the name of a user-provided compute pool can still be used, but are now deprecated and will be entirely removed in a future release.
+  - To do so, the app now requires the CREATE WAREHOUSE and CREATE COMPUTE POOL privileges. To transition existing installations to the RAI 
+    Service hosted on app-managed resources, run the commands below; this will result in a brief downtime of the app (~2-5 minutes). 
+    ```
+    grant create compute pool on account to application relationalai;
+    grant create warehouse on account to application relationalai;
+    call relationalai.app.drop_service();
+    call relationalai.app.create_service();
+    ```
+  - A procedure `relationalai.api.alter_engine_pool_node_limits(<size>, <min>, <max>)` has been added to help manage limits on how many of 
+    each engine size can be created with the application.
+
+Fixes
+- A bug has been fixed where certain uncommon type conversions caused a system internal error
+
 ## July 31, 2024 12:47pm PT - 2024.7.29-89bd1051
 ### New features and enhancements
 - This release includes minor updates and improvements to enhance the overall performance and stability of the system.
