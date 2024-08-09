@@ -13,7 +13,7 @@
     each engine size can be created with the application.
 
 ### Fixes
-- A bug has been fixed where certain uncommon type conversions caused a system internal error
+- A bug has been fixed where certain uncommon type conversions caused a system internal error.
 
 ## July 31, 2024 12:47pm PT - 2024.7.29-89bd1051
 ### New features and enhancements
