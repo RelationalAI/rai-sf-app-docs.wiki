@@ -1,3 +1,21 @@
+## Aug 15, 2024 5:15pm PT - hotfix-2024.8.11-7ae2aaf2-1_a2c0d8c4 (with Breaking Changes)
+
+### Breaking changes
+- Please see the note on `graphlib::triangle_community` in the `Fixes` section below.
+
+### New features and enhancements
+- New procedures & functions were added to help with upgrading all customer engines to the latest version:
+ - call relationalai.app.upgrade(): Starts the engines upgrade process in the background.
+ - select * from relationalai.app.upgrade_status: Returns the current status of the upgrade.
+ - select * from relationalai.app.upgrade_status_details: Returns the current status of the upgrade per engine.
+ - call relationalai.app.finalize_upgrade(): Concludes the upgrade.
+- Enable high throughput disks for select customers. 
+
+### Fixes
+- Prevent the app’s internal Task from waking up a suspended RAI Service.
+- `graphlib::triangle_community` does not support directed graphs, but previously could produce non-empty results when given a directed graph. triangle_community now consistently produces empty results when given a directed graph.
+- The edge list in an example in `graphlib::louvain`’s documentation (of a heavy dumbbell embedded in a six-clique) was corrected.
+
 ## Aug 08, 2024 6:30pm PT - 2024.8.4-3ba20eef
 ### New features and enhancements
 - Engines can now be hosted on resources created and managed by the application, using the `relationalai.api.create_engine(<name>, <size>)` procedure. The existing variants of the `relationlai.api.create_engine()` procedure that take the name of a user-provided compute pool can still be used, but are now deprecated and will be entirely removed in a future release.
