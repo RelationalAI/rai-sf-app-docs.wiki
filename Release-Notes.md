@@ -5,10 +5,10 @@
 
 ### New features and enhancements
 - New procedures & functions were added to help with upgrading all customer engines to the latest version:
-  - call relationalai.app.upgrade(): Starts the engines upgrade process in the background.
-  - select * from relationalai.app.upgrade_status: Returns the current status of the upgrade.
-  - select * from relationalai.app.upgrade_status_details: Returns the current status of the upgrade per engine.
-  - call relationalai.app.finalize_upgrade(): Concludes the upgrade.
+  - `call relationalai.app.upgrade()`: Starts the engines upgrade process in the background.
+  - `select * from relationalai.app.upgrade_status`: Returns the current status of the upgrade.
+  - `select * from relationalai.app.upgrade_status_details`: Returns the current status of the upgrade per engine.
+  - `call relationalai.app.finalize_upgrade()`: Concludes the upgrade.
 - Enable high throughput disks for select customers. 
 
 ### Fixes
