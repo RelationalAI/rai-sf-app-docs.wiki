@@ -26,6 +26,10 @@
     grant create warehouse on account to application relationalai;
     call relationalai.app.drop_service();
     call relationalai.app.create_service();
+    -- to move each engine to be hosted on app-created resources:
+    -- note name and size
+    call relationalai.api.delete_engine(<name>);
+    call relationalai.api.create_engine(<name>, <size>);
     ```
   - A procedure `relationalai.api.alter_engine_pool_node_limits(<size>, <min>, <max>)` has been added to help manage limits on how many of 
     each engine size can be created with the application.
