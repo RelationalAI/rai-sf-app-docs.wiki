@@ -1,3 +1,12 @@
+## Aug 27, 2024 11:50pm PT - hotfix-2024.8.26-5e0f6d55-1_46671580
+
+### New features and enhancements
+- This release includes minor updates and improvements to enhance the overall performance and stability of the system.
+
+### Fixes
+- Mitigate the engine provision issue caused by a Snowflake release change.
+- Action: Customers must upgrade their engines if any HIGHMEM_X64_S size engines are running in their account.
+
 ## Aug 21, 2024 9:30pm PT - hotfix-2024.8.19-308fe90c-1_e02ce924 (with Breaking Changes)
 
 ### Breaking changes
