@@ -1,3 +1,12 @@
+## Aug 21, 2024 9:30pm PT - hotfix-2024.8.19-308fe90c-1_e02ce924 (with Breaking Changes)
+
+### Breaking changes
+- Please see the note on `graphlib::is_connected` in the `Fixes` section below.
+
+### Fixes
+- Fixed a bug that caused Data Streams to be stuck in the DELETING state.
+- `graphlib::is_connected` previously indicated that empty graphs are disconnected, counter to convention. `graphlib::is_connected` now indicates that empty graphs are connected.
+
 ## Aug 15, 2024 5:15pm PT - hotfix-2024.8.11-7ae2aaf2-1_a2c0d8c4 (with Breaking Changes)
 
 ### Breaking changes
