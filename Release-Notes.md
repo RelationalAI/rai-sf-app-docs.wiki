@@ -1,10 +1,19 @@
+## Sept 11, 2024 10:36am PT - 2024.9.9-08058e12
+
+### Breaking changes
+- The weighted jaccard similarity algorithm (`::graphlib::weighted_jaccard_similarity`) no longer produces explicit zero scores; results are now sparse, rather than dense with explicit zeros.
+
+### Known issues
+- If engines existed while the RelationalAI service has been dropped, those engines will not be usable for around 30 seconds after the RelationalAI service has fully started up. Submitting a transaction to those engines will yield an error stating that the engine is provisioning.
+
+
 ## Sept 04, 2024 06:30pm PT - 2024.9.1-451ebb5f
 
-### Breaking Changes
+### Breaking changes
 - The `transitive_closure` of a node in an undirected graph no longer includes the node itself.
 - `is_reachable` no longer indicates that a node is reachable from itself in undirected graphs.
 - `reachable_from` no longer indicates that a node is reachable from itself in undirected graphs.
-- `degree_centrality` now produces `0.0` for isolated nodes without self loops, instead of `NaN.
+- `degree_centrality` now produces `0.0` for isolated nodes without self loops, instead of `NaN`.
 - `degree_centrality` now produces `1.0` for isolated nodes with self loops, instead of `inf`.
 - `jaccard_similarity` over directed graphs previously produced scores based on neighbor counts, inconsistent with `weighted_jaccard_similarity`, which produces scores based on out-neighbor counts over directed graphs. `jaccard_similarity` over directed graphs now produces scores based on out-neighbor counts, consistent with the corresponding behavior of `weighted_jaccard_similarity`.
 
