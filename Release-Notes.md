@@ -2,7 +2,7 @@
 
 ### Breaking changes
 - `::graphlib::betweenness_centrality`’s node-sampling strategy was changed to improve approximation accuracy. For graphs with fewer than one hundred nodes, results should not change. For most graphs with more than one hundred nodes, results should not change substantially. For some graphs with more than one hundred nodes, results may change substantially, with that change representing a significant improvement in approximation accuracy.
--- `::graphlib::pagerank` previously could produce NaNs over graphs with zero-weight edges. This has been fixed; pagerank should no longer produce NaNs over such graphs.
+- `::graphlib::pagerank` previously could produce NaNs over graphs with zero-weight edges. This has been fixed; pagerank should no longer produce NaNs over such graphs.
 
 ### Known issues
 - If engines existed while the RelationalAI service has been dropped, those engines will not be usable for around 30 seconds after the RelationalAI service has fully started up. Submitting a transaction to those engines will yield an error stating that the engine is provisioning.
