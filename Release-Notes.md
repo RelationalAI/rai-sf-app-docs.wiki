@@ -1,3 +1,23 @@
+## Sept 25, 2024 8:30pm PT - 2024.9.23-75ddeed2
+
+### Breaking changes
+- The `transitive_closure` of a node in a directed graph no longer includes the node itself.
+- The `preferential_attachment` of a pair of nodes where at least one of them is an isolated node, will return zero. This change means that, now, for every pair of nodes in the graph, we will get a numerical result (as opposed to {} / false previously)
+- `cosine_similarity` over directed graphs was previously based on neighbors (both in- and out-neighbors); it is now based solely on out-neighbors, matching the behavior of `jaccard_similarity`.
+- `weighted_cosine_similarity` previously produced incorrect results in some cases, and was not consistent with `cosine_similarity`; it is now consistent with `cosine_similarity` and produces correct results in all known cases. Results will change in most cases.
+
+### New features and enhancements
+- Added the `relationalai.app.activate()` and `relationalai.app.deactivate()` procedures as a one-call interface to turn application functionality and application compute consumption on and off. This includes the RelationalAI service, engines, CDC functionality, and the underlying Snowflake warehouses and compute pools.
+- The `relationalai.api.engines` view now has a new `version` column describing the engine version for each entry.
+
+### Deprecated features
+- It is no longer possible to create the RelationalAI service using user-created compute pools and warehouses. The `relationalai.app.start_service(...)` procedure now ignores all arguments and executes `relationalai.app.create_service()` instead. Those manually created resources can be dropped/repurposed as appropriate.
+- The deprecated `relationalai.app.suspend_service` and `relationalai.app.resume_service` procedures have been removed.
+- A future release will remove the ability to specifically create/start the RelationalAI SPCS service, removing the `create_service`, `start_service`, and `drop_service` procedures from the `relationalai.app` schema. The new `activate()` and `deactivate()` procedures should be used instead.
+
+### Fixes
+- The RelationalAI service will no longer be unintentionally resumed after being suspended. 
+
 ## Sept 18, 2024 10:30am PT - 2024.9.13-3c7cf8df
 
 ### Breaking changes
