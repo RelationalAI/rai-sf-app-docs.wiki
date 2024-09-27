@@ -7,7 +7,7 @@
 - `weighted_cosine_similarity` previously produced incorrect results in some cases, and was not consistent with `cosine_similarity`; it is now consistent with `cosine_similarity` and produces correct results in all known cases. Results will change in most cases.
 
 ### New features and enhancements
-- Added the `relationalai.app.activate()` and `relationalai.app.deactivate()` procedures as a one-call interface to turn application functionality and application compute consumption on and off. This includes the RelationalAI service, engines, CDC functionality, and the underlying Snowflake warehouses and compute pools.
+- Added the `relationalai.app.activate()` and `relationalai.app.deactivate()` procedures as a one-call interface to turn application functionality and application compute consumption on and off ([docs](https://relational.ai/docs/reference/sql/#app-management)). This includes the RelationalAI service, engines, CDC functionality, and the underlying Snowflake warehouses and compute pools.
 - The `relationalai.api.engines` view now has a new `version` column describing the engine version for each entry.
 
 ### Deprecated features
