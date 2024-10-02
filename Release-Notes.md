@@ -1,3 +1,20 @@
+## Oct 2, 2024 11:24pm ET - 2024.9.30-fbb9456f
+
+### Breaking changes
+- The `transitive_closure` of a given node now includes the node itself if there exists a path from the node to itself. For example: 1) the `transitive_closure` of a node in a directed cycle now includes the node; 2) the `transitive_closure` of a node with a self loop, and no other edges, now includes the node; 3) the `transitive_closure` of a node in a directed path graph, with no other edges, does not include the node; and 4) the `transitive_closure` of a fully isolated node, i.e. one with no edges, does not include the node.
+
+### New features and enhancements
+- The relation `reachable_from`, which for a given node provides the set of nodes reachable from that given node, has been added to the graph library. Note that this relation is similar to, but subtly different from, `transitive_closure`; the key difference is that a given node is always reachable from itself, independent of whether there is a path from the node to the node.
+- Documentation of the graph library’s `diameter_range` relation was improved, clarifying that `diameter_range` returns the diameter range for the largest (weakly) connected component (instead of infinity) if the graph is disconnected.
+
+### Fixes
+- Restored `app.suspend_service()` and `app.resume_service()` with stub implementations that warn callers of their deprecation. These procedures will be removed in a later release. The `relationalai.app.activate()` and `relationalai.app.deactivate()` procedures should be used instead of manage the application’s resources ([docs](https://relational.ai/docs/reference/sql/#app-management)).
+- An example for the graph library’s `adamic_adar` relation has been fixed.
+- An example for the graph library’s `preferential_attachment` relation has been fixed.
+
+
+
+
 ## Sept 25, 2024 8:30pm PT - 2024.9.23-75ddeed2
 
 ### Breaking changes
