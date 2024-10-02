@@ -1,4 +1,4 @@
-## Oct 2, 2024 11:24pm ET - 2024.9.30-fbb9456f
+## Oct 2, 2024 11:24pm PT - 2024.9.30-fbb9456f
 
 ### Breaking changes
 - The `transitive_closure` of a given node now includes the node itself if there exists a path from the node to itself. For example: 1) the `transitive_closure` of a node in a directed cycle now includes the node; 2) the `transitive_closure` of a node with a self loop, and no other edges, now includes the node; 3) the `transitive_closure` of a node in a directed path graph, with no other edges, does not include the node; and 4) the `transitive_closure` of a fully isolated node, i.e. one with no edges, does not include the node.
