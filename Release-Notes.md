@@ -1,3 +1,12 @@
+## Oct 9, 2024 11:00am PT - 2024.10.7-f9b6c377
+
+### New features and enhancements
+- Added support for FixedDecimal and Int128 number types for some math operators: sqrt, cbrt, log, and sign.
+
+### Deprecated features
+- It is no longer necessary to call `app.finalize_install` after installing the Native App, this procedure will be fully removed in a later release.
+- `app.start_service` was fully removed from the application, `app.activate` should be used instead.
+
 ## Oct 2, 2024 11:24pm PT - 2024.9.30-fbb9456f
 
 ### Breaking changes
