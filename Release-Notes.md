@@ -1,5 +1,8 @@
 ## Oct 17, 2024 4:00pm PT - patch-2024.10.14-d7ccec64-4_279d55e8
 
+### Hotfix Oct 18, 2024 5:00 am PT
+* Fixed an issue that blocked upgrades for accounts that had both the RelationalAI Service running and CDC enabled.
+
 ### New features and enhancements
 * Ongoing transactions will be marked as aborted when an engine is deleted or under upgrading.
 * The application now manages the engine used to run CDC transactions, instead of requiring the user to create an engine and instructing the application to use it. See updated documentation around [CDC Stream Management](https://relational.ai/docs/manage/resources/streams).
