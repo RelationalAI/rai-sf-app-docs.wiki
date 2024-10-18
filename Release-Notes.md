@@ -2,7 +2,7 @@
 
 ### New features and enhancements
 * Ongoing transactions will be marked as aborted when an engine is deleted or under upgrading.
-* The application now manages the engine used to run CDC transactions, instead of requiring the user to create an engine and instructing the application to use it.
+* The application now manages the engine used to run CDC transactions, instead of requiring the user to create an engine and instructing the application to use it. See updated documentation around [CDC Stream Management](https://relational.ai/docs/manage/resources/streams).
   * The `relationalai.app.resume_cdc()` and `relationalai.app.suspend_cdc()` continue to be the way to manage CDC functionality. The CDC engine is not immediately created when CDC is resumed, it will instead be created when there is data to replicate to the RelationalAI App through Data Streams.
   * Adjust CDC engine size with the `relationalai.app.alter_cdc_engine_size(size string)` procedure. The default size is HIGHMEM_X64_S.
 `relationalai.app.cdc_status()` has been updated to describe whether CDC is enabled and details about the engine (configured name and size, and current status).
