@@ -6,6 +6,7 @@
   * The `relationalai.app.resume_cdc()` and `relationalai.app.suspend_cdc()` continue to be the way to manage CDC functionality. The CDC engine is not immediately created when CDC is resumed, it will instead be created when there is data to replicate to the RelationalAI App through Data Streams.
   * Adjust CDC engine size with the `relationalai.app.alter_cdc_engine_size(size string)` procedure. The default size is HIGHMEM_X64_S.
 `relationalai.app.cdc_status()` has been updated to describe whether CDC is enabled and details about the engine (configured name and size, and current status).
+  * Existing user-created engines assigned to CDC are retained but are no longer used for CDC, and can be deleted/continued to be used for other purposes as appropriate.
   * Calling `relationalai.app.setup_cdc()` is no longer necessary, and will invoke `resume_cdc()` instead. `setup_cdc()` is now deprecated and will be removed in a future release.
   * CDC starts suspended by default upon installation.
   * The CDC engine does not generate RelationalAI surcharges, and is not meant for user submitted transactions.
