@@ -1,4 +1,4 @@
-## Upcoming release - patch-2024.10.14-d7ccec64-4_279d55e8
+## Oct 17, 2024 4:00pm PT - patch-2024.10.14-d7ccec64-4_279d55e8
 
 ### New features and enhancements
 * Ongoing transactions will be marked as aborted when an engine is deleted or under upgrading.
