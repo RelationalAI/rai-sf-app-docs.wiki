@@ -1,3 +1,16 @@
+## Oct 23, 2024 5:00pm PT - 2024.10.19-953019ad
+
+### New features and enhancements
+* Added support for FixedDecimal and Int128 number types for many trigonometric operators: sin, sinh, asin, asinh, cos, cosh, acos, acosh, tan, tanh, atan, and atanh.
+* Added automated cleanup of outdated log files in the app_state.client_log_stage based on a 30 day retention period. This will reduce storage costs and ensure compliance with data retention policies. No customer action is required to enable this feature.
+
+### Fixes
+* Fix bug in cdc_status where it would fail if there were multiple entries for the CDC engine returned through `api.engines` due to incomplete cleanup of the resources associated with older incarnations of the CDC engine.
+* Fix a bug in delete_engine where it did not fail when dropping engine service was not successful
+
+### Deprecated features
+* The deprecated procedures `app.resume_service()` and `app.suspend_service()` were removed, `app.activate()` and `app.deactivate()` should be used instead.
+
 ## Oct 17, 2024 4:00pm PT - patch-2024.10.14-d7ccec64-4_279d55e8
 
 ### Hotfix Oct 18, 2024 5:00 am PT
