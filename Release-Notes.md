@@ -13,8 +13,8 @@
 ## Oct 23, 2024 4:00pm PT - 2024.10.19-953019ad
 
 ### Rollout Schedule
-* us-east-1: Oct 23, 2024, 7:00 PM ET - 11:00 PM ET 
-* us-east-2: Oct 23, 2024, 7:00 PM ET - 11:00 PM ET
+* us-east-1: Oct 23, 2024, 4:00 PM PT - 8:00 PM PT
+* us-east-2: Oct 23, 2024, 4:00 PM PT - 8:00 PM PT
 * us-west-2: Oct 24, 2024, 5:00 AM PT - 9:00 AM PT
 
 ### New features and enhancements
