@@ -14,7 +14,7 @@
 * Fix a bug in delete_engine where it did not fail when dropping engine service was not successful
 
 ### Deprecated features
-* The deprecated procedures `app.resume_service()` and `app.suspend_service()` were removed, `app.activate()` and `app.deactivate()` should be used instead.
+* The deprecated procedures `app.resume_service()` and `app.suspend_service()` were removed, `app.activate()` and `app.deactivate()` should be used instead ([documentation](https://relational.ai/docs/reference/sql/#app-management)).
 
 ## Oct 17, 2024 4:00pm PT - patch-2024.10.14-d7ccec64-4_279d55e8
 
