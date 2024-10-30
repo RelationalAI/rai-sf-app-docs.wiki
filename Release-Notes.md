@@ -7,7 +7,7 @@
 
 ### Fixes
 * Fixed an issue where the `api.engines` view could raise errors when used while an engine is simultaneously being deleted.
-* Fixed an issue where inequalities between 0 and -0.0 gave incorrect results.
+* Fixed an issue where inequalities between `0` and `-0.0` gave incorrect results.
 
 
 ## Oct 23, 2024 4:00pm PT - 2024.10.19-953019ad
