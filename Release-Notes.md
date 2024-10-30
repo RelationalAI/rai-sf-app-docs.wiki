@@ -1,3 +1,15 @@
+## Oct 30, 2024 3:00pm PT - 2024.10.27-a1d39013
+
+### New features and enhancements
+* The engine upgrade process was improved:
+  * While a new version of the RelationalAI Native App is being rolled out to a consumer account, it is now possible for transactions to run on engines that are already using the latest version of the app. In previous versions, new transactions were rejected during the upgrade process, even on engines that were already using the latest version. 
+  * You can now create engines on pools that are in the process of being upgraded. These new engines will be created with the latest version.
+
+### Fixes
+* Fixed an issue where the `api.engines` view could raise errors when used while an engine is simultaneously being deleted.
+* Fixed an issue where inequalities between 0 and -0.0 gave incorrect results.
+
+
 ## Oct 23, 2024 4:00pm PT - 2024.10.19-953019ad
 
 ### Rollout Schedule
