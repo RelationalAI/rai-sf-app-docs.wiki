@@ -7,7 +7,7 @@
 
 ### Fixes
 * Fixed an issue where the `api.engines` view could raise errors when used while an engine is simultaneously being deleted.
-* Fixed an issue where inequalities between `0` and `-0.0` gave incorrect results.
+* Comparisons between zero values now return the correct results. For example, `0.0 = -0.0` now returns true and `0 = -0` also now returns true. Note that `0 = 0.0` returns false because the types do not match.
 
 
 ## Oct 23, 2024 4:00pm PT - 2024.10.19-953019ad
