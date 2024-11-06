@@ -1,3 +1,9 @@
+## Nov 6, 2024 12:00pm PT - 2024.11.4-2a37e311-1.
+
+### New Features and Enhancements
+* New RAI Native App installations will provision the [compute pool](https://relational.ai/docs/manage/compute-resources#compute-pools) named RELATIONAL_AI_ERP_COMPUTE_POOL for the [RAI SPCS service](https://relational.ai/docs/manage/app#the-rai-spcs-service) as a CPU_X64_XS instance family of nodes. For existing installations, this compute pool was provisioned as a CPU_X64_S instance family and those will be automatically migrated to the new instance family in an upcoming release. This change reduces the number of Snowflake credits consumed by the SPCS service without affecting service operations or performance.
+* Application logs have been expanded with more details for improved support.
+
 ## Oct 30, 2024 3:00pm PT - 2024.10.27-a1d39013
 
 ### New features and enhancements
