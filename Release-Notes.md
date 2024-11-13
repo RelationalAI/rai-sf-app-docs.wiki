@@ -1,3 +1,25 @@
+> **NOTE:** Release notes are moving to the [RelationalAI website](https://relational.ai/docs/reference/release-notes).
+
+## November 13, 2024 4:00pm PT - `2024.11.10-4f524894`
+
+### New Features and Enhancements
+
+You can now configure engines to automatically suspend after a period of inactivity:
+
+- The [api.create_engine()](https://relational.ai/docs/reference/sql/create_engine) procedure has a new `engine_config` parameter that accepts a JSON object, like `{'auto_suspend_mins': 60, 'await_storage_vacuum': false}`, for configuring how many minutes an engine must be inactive before being suspended and whether or not garbage collection tasks must complete before suspending the engine. If `engine_config` is `NULL`, the engine is configured with `auto_suspend_mins` set to `0`, and the engine will not be automatically suspended.
+
+- **The default value for `auto_suspend_mins` will change from `0` to `60` minutes in a future release.** To avoid unexpected behavior, we recommend creating engines with an explicit `auto_suspend_mins` value. Beginning with version `0.6.0` of the [RAI Python API](https://relational.ai/docs/reference/python), engines auto-created by the API will be configured with `auto_suspend_min` set to value of the `auto_suspend_min` [configuration key](https://relational.ai/docs/develop/guides/configuration#configuration-keys), or `60` minutes if the key is missing.
+
+- An [api.alter_engine_auto_suspend_mins()](https://relational.ai/docs/reference/sql/alter_engine_auto_suspend_mins) procedure has been added to alter an existing engine’s `auto_suspend_mins` configuration parameter. Note that this procedure only works for engines created using the new `api.create_engine()` procedure mentioned above.
+
+- Use the new [api.resume_engine()](https://relational.ai/docs/reference/sql/resume_engine) procedure to resume a suspended engine. Beginning with version `0.6.0` of the RAI Python API, suspended engines will be resumed automatically when Python queries are executed.
+
+- The [`api.engines`](https://relational.ai/docs/reference/sql/engines) view, as well as the table returned by [`api.get_engine()`](https://relational.ai/docs/reference/sql/get_engine), now include an `AUTO_SUSPEND_MINS` and `AWAIT_STORAGE_VACUUM` columns that contain the configured values for each engine. The new `SUSPENDS_AT` column shows the timestamp of the next scheduled suspension for inactive engines.
+
+### Fixes
+
+- Fixed a bug that periodically resumed the [app warehouse](https://relational.ai/docs/manage/compute-resources#app-warehouse) while the Native App was deactivated.
+
 ## Nov 6, 2024 4:00pm PT - 2024.11.4-2a37e311-1
 
 ### New Features and Enhancements
