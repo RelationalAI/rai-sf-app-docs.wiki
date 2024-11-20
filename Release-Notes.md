@@ -1,5 +1,22 @@
 > **NOTE:** Release notes are moving to the [RelationalAI website](https://relational.ai/docs/reference/release-notes).
 
+## November 20, 2024 4:00PM PT \- `2024.11.17-087db490`
+
+### New Features and Enhancements
+
+- In version [`2024114-2a37e311-1`](https://github.com/RelationalAI/rai-sf-app-docs/wiki/Release-Notes#nov-6-2024-400pm-pt---2024114-2a37e311-1), we changed the instance family for the [`RELATIONAL_AI_ERP_COMPUTE_POOL`](https://relational.ai/docs/manage/compute-resources#compute-pools) provisioned by new RAI Native App installs to `CPU_X64_XS` instead of `CPU_X64_S`.
+
+  In this release, older apps with `CPU_X64_S` compute pools will be automatically migrated to `CPU_X64_XS`. This reduces the number of Snowflake credits consumed by the application without affecting performance.
+
+### Bug Fixes
+
+- Changes to a [data stream’s](https://relational.ai/docs/manage/data#data-streams) source object’s columns will now result in the stream being [quarantined](https://relational.ai/docs/manage/data#quarantined-streams) instead of leaving the stream in a broken state. You may [resume the quarantined stream](https://relational.ai/docs/manage/data#suspend-or-resume-a-data-stream) to synchronize the schema changes with models built using the [RAI Python API](https://relational.ai/docs/reference/python).
+- A `transaction metadata not found` error is no longer raised when a transaction is aborted.
+
+### Deprecations and Removals
+
+- The deprecated `relationalai.app.finalize_install()` procedure has been removed. The work that this procedure was responsible for is performed by [`app.activate()`](https://relational.ai/docs/reference/sql/activate).
+
 ## November 13, 2024 4:00pm PT - `2024.11.10-4f524894`
 
 ### New Features and Enhancements
