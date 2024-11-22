@@ -1,5 +1,11 @@
 > **NOTE:** Release notes are moving to the [RelationalAI website](https://relational.ai/docs/reference/release-notes).
 
+## November 22, 2024 12:00PM PT - `2024.11.17-087db490-1`
+
+### Bug Fixes
+
+- Fixes an issue that caused an some engines to experience an unrecoverable `engine is upgrading` error when an engine upgrade failed to initialize.
+
 ## November 20, 2024 4:00PM PT \- `2024.11.17-087db490`
 
 ### New Features and Enhancements
